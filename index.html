@@ -191,6 +191,56 @@
   #fim .mega { left:96px; top:260px; font-size:150px }
   #fim .sub { left:96px; top:620px; width:1100px }
 </style>
+<!-- VIVO:css -->
+<style>
+.vv-b2 { background:var(--tinta) !important; box-shadow:none !important }
+.vv-btn { all:unset; cursor:pointer; padding:10px 16px; border-radius:12px; background:var(--branco); color:var(--tinta); font:700 19px var(--mono); box-shadow:var(--sombra); border:3px solid transparent; transition:.2s }
+.vv-btn.on { border-color:var(--acento); color:var(--acento) }
+.vv-btn.ok { border-color:#128A4A; color:#128A4A; background:#E4F6EA }
+@keyframes vvtreme { 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)} }
+.vv-btn.x { border-color:#D7141D; background:#FDE4E5; animation:vvtreme .4s }
+/* terminal de treino */
+.tt-term { position:absolute; left:96px; top:255px; width:860px; height:440px; box-sizing:border-box; background:#0F1012; color:#E8E8E8; border-radius:18px; padding:16px 22px; font:600 17px/1.45 var(--mono); overflow:auto; box-shadow:var(--sombra); white-space:pre-wrap }
+.tt-term .p { color:#7EE2A0 } .tt-term .v { color:#FFC978 } .tt-term .e { color:#FF8A8F } .tt-term .c { color:#8a8f98 }
+.tt-cmd { position:absolute; left:980px; top:255px; width:524px; display:grid; gap:7px }
+.tt-cmd .vv-btn { font-size:16px; padding:8px 12px; text-align:left; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.tt-exp { position:absolute; left:96px; top:715px; width:1408px; min-height:110px; box-sizing:border-box; background:var(--tinta); color:#fff; border-radius:18px; padding:16px 24px; font:500 23px/1.4 var(--txt) }
+.tt-exp b { color:#FFC978 } .tt-exp code { font:700 20px var(--mono); color:#9FE3A8 }
+/* navegador x servidor */
+.ns-nav { position:absolute; left:96px; top:255px; width:860px; height:420px; background:#fff; border-radius:18px; box-shadow:var(--sombra); overflow:hidden; display:flex; flex-direction:column }
+.ns-bar { background:#E9EAE6; padding:12px 16px; display:flex; gap:8px; align-items:center; flex-wrap:wrap }
+.ns-bar .vv-btn { font-size:16px; padding:7px 12px }
+.ns-pg { flex:1; padding:26px 30px; font:600 30px var(--txt) }
+.ns-pg.err { color:#555; font-size:24px } .ns-pg h1 { font:800 34px var(--txt); margin:0 0 8px } .ns-pg small { display:block; font:500 19px var(--txt); color:#777; margin-top:10px }
+.ns-srv { position:absolute; left:990px; top:255px; width:514px; height:420px; box-sizing:border-box; background:#0F1012; color:#E8E8E8; border-radius:18px; padding:14px 18px; font:600 15px/1.5 var(--mono); overflow:hidden; display:flex; flex-direction:column }
+.ns-srv .top { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; color:#9aa; font-weight:800 }
+.ns-srv .top button { all:unset; cursor:pointer; padding:6px 12px; border-radius:10px; font:800 15px var(--txt); background:#1E4A2E; color:#9FE3A8 }
+.ns-srv .top button.off { background:#5A1E22; color:#FFB3B6 }
+.ns-srv .log { flex:1; overflow:auto; white-space:pre-wrap } .ns-srv .g { color:#7EE2A0 } .ns-srv .r { color:#FF8A8F } .ns-srv .y { color:#FFC978 }
+.ns-exp { position:absolute; left:96px; top:700px; width:1408px; min-height:110px; box-sizing:border-box; background:var(--tinta); color:#fff; border-radius:18px; padding:16px 24px; font:500 23px/1.4 var(--txt) }
+.ns-exp b { color:#FFC978 } .ns-exp code { font:700 20px var(--mono); color:#9FE3A8 }
+/* monte o JSON */
+.mj-ctl { position:absolute; left:96px; top:255px; width:700px; display:grid; gap:14px }
+.mj-l { background:var(--branco); border-radius:16px; box-shadow:var(--sombra); padding:12px 16px }
+.mj-l > b { display:block; font:800 16px var(--mono); color:var(--tinta2); text-transform:uppercase; margin-bottom:8px }
+.mj-l .vv-btn { font-size:18px; padding:7px 12px; margin-right:6px }
+.mj-out { position:absolute; left:830px; top:255px; width:674px; height:330px; box-sizing:border-box; background:#1E1F22; color:#E8E8E8; border-radius:18px; padding:18px 24px; font:600 22px/1.5 var(--mono); white-space:pre; border:5px solid #7EE2A0; transition:border-color .3s }
+.mj-out.bad { border-color:#FF5F57 } .mj-out .x { background:#5A1E22; color:#FFB3B6; border-radius:4px } .mj-out .k { color:#8FD3FF } .mj-out .s { color:#9FE3A8 } .mj-out .n { color:#FFC978 }
+.mj-st { position:absolute; left:830px; top:600px; width:674px; min-height:200px; box-sizing:border-box; background:var(--tinta); color:#fff; border-radius:18px; padding:16px 22px; font:500 22px/1.4 var(--txt) }
+.mj-st b { color:#FFC978 } .mj-st code { font:700 19px var(--mono); color:#9FE3A8 } .mj-st .tt { font:800 26px var(--txt); display:block; margin-bottom:6px }
+/* do banco ao JSON */
+.bj-et { position:absolute; left:96px; top:260px; width:1408px; display:grid; grid-template-columns:repeat(4,1fr); gap:18px }
+.bj-c { background:var(--branco); border-radius:18px; box-shadow:var(--sombra); padding:14px 16px; opacity:.35; transition:.4s; border:4px solid transparent; min-height:230px; box-sizing:border-box }
+.bj-c.vis { opacity:1 } .bj-c.on { border-color:var(--acento); transform:translateY(-6px) }
+.bj-c > b { display:block; font:800 20px var(--txt); margin-bottom:8px } .bj-c > b span { font-size:28px }
+.bj-c pre { margin:0; background:#1E1F22; color:#E8E8E8; border-radius:12px; padding:10px 12px; font:600 15px/1.45 var(--mono); white-space:pre-wrap }
+.bj-c pre .y { color:#FFC978 } .bj-c pre .g { color:#9FE3A8 } .bj-c pre .b { color:#8FD3FF }
+.bj-exp { position:absolute; left:96px; top:540px; width:1408px; min-height:170px; box-sizing:border-box; background:var(--tinta); color:#fff; border-radius:20px; padding:20px 28px; font:500 26px/1.4 var(--txt) }
+.bj-exp b { color:#FFC978 } .bj-exp code { font:700 22px var(--mono); color:#9FE3A8 }
+.bj-nav { position:absolute; left:96px; top:760px; display:flex; gap:14px; align-items:center; font:700 20px var(--mono); color:var(--tinta2) }
+.bj-nav .btn { padding:14px 24px; font-size:22px }
+</style>
+<!-- /VIVO:css -->
 </head>
 <body data-titulo="Programação Web Back-end · Aula 02" data-tema="papel">
 <div id="stage">
@@ -302,6 +352,25 @@
   </section>
 
   <!-- 9. IMPACTO -->
+<!-- VIVO:treino -->
+  <section class="slide" id="treino" data-nome="Terminal de treino">
+    <header class="cab"><span class="cod">// simulação · sem medo de errar</span><h2 class="tit enx">Terminal de treino</h2></header>
+    <div class="tt-term" id="ttT"></div>
+    <div class="tt-cmd" data-sem-clique id="ttC"></div>
+    <div class="tt-exp" id="ttX"></div>
+  </section>
+
+  <section class="slide quizslide" id="quizm2" data-nome="Pausa rápida">
+    <span class="qtag en">// PAUSA RÁPIDA</span>
+    <div class="qpergunta en" style="--d:100">Apareceu <span class="destaque">No module named 'flask'</span>.<br>O que faltou?</div>
+    <div class="quiz en" style="--d:250" data-certa="0" data-explica="#qm2e">
+      <button class="op"><span class="l">A</span>Instalar: pip install flask</button>
+      <button class="op"><span class="l">B</span>Reiniciar o computador</button>
+      <button class="op"><span class="l">C</span>Apagar o app.py</button>
+    </div>
+    <div class="explica" id="qm2e">O Python não achou a biblioteca. Com a <b>venv ativada</b>, rode <b>pip install flask</b> e tente de novo.</div>
+  </section>
+<!-- /VIVO:treino -->
   <section class="slide liso" id="impacto" data-nome="Impacto" data-sem-hud>
     <h1 class="mega"><span class="en">Ninguém faz bolo</span><br><span class="en destaque" style="--d:250">plantando o trigo.</span></h1>
     <p class="sub en" style="--d:600">Programador também não começa do zero: a gente usa <b style="color:#fff">bibliotecas</b> prontas.</p>
@@ -384,6 +453,14 @@
   </section>
 
   <!-- 17. PRÁTICA -->
+<!-- VIVO:navsrv -->
+  <section class="slide" id="navsrv" data-nome="Navegador × servidor">
+    <header class="cab"><span class="cod">// simulação · os dois lados</span><h2 class="tit enx">Abra o seu servidor</h2></header>
+    <div class="ns-nav en" style="--d:150"><div class="ns-bar" data-sem-clique id="nsB"></div><div class="ns-pg" id="nsP"></div></div>
+    <div class="ns-srv en" style="--d:250"><div class="top" data-sem-clique>TERMINAL · python app.py <button id="nsOn">● ligado</button></div><div class="log" id="nsL"></div></div>
+    <div class="ns-exp" id="nsX"></div>
+  </section>
+<!-- /VIVO:navsrv -->
   <section class="slide" id="pratica" data-nome="Mão na massa">
     <header class="cab"><span class="cod">// 17 · mão na massa</span><h2 class="tit enx">Bora ligar o servidor!</h2></header>
     <div class="passos">
@@ -610,5 +687,75 @@
     Deck.on("final", { entra: reinicia });
   })();
 </script>
+<!-- VIVO:js -->
+<script>
+(function(){
+  const $ = id => document.getElementById(id); const conf = el => { if (typeof confete === "function") { const r = el.getBoundingClientRect(); confete(r.left + r.width/2, r.top + r.height/2); } };
+  /* ---- terminal de treino ---- */
+  const CMD = [
+    ["mkdir biblioteca", "cria a pasta"],
+    ["cd biblioteca", "entra na pasta"],
+    ["python -m venv venv", "cria a venv"],
+    ["venv\\Scripts\\activate", "liga a venv"],
+    ["pip install flask", "instala o Flask"],
+    ["pip freeze > requirements.txt", "anota as bibliotecas"],
+    ["python app.py", "liga o servidor"]
+  ];
+  let st;
+  function ini(){ st = { pasta:false, dentro:false, venv:false, ativa:false, flask:false, req:false, rodou:false, ok:new Set() }; $("ttT").innerHTML = '<span class="c"># Clique nos comandos ao lado, na ordem que achar certa.\n# Errou? Tudo bem: o terminal explica. 😉</span>\n'; prompt(); $("ttX").innerHTML = "Monte um projeto do zero: pasta → venv → Flask → servidor. Clique num comando! 👉"; desenha(); }
+  function pr(){ return (st.ativa ? '<span class="v">(venv)</span> ' : '') + '<span class="p">C:\\Users\\aluno' + (st.dentro ? '\\biblioteca' : '') + '&gt;</span> '; }
+  function prompt(){ $("ttT").insertAdjacentHTML("beforeend", pr()); }
+  function sai(txt, cls){ $("ttT").insertAdjacentHTML("beforeend", (cls ? '<span class="' + cls + '">' : '') + txt + (cls ? '</span>' : '') + '\n'); }
+  function desenha(){ $("ttC").innerHTML = CMD.map((c, i) => '<button class="vv-btn' + (st.ok.has(i) ? ' ok' : '') + '" data-i="' + i + '">' + (st.ok.has(i) ? '✔ ' : '') + c[0].replace(/</g,"&lt;").replace(/>/g,"&gt;") + ' <small style="color:#888">· ' + c[1] + '</small></button>').join("") + '<button class="vv-btn" data-i="r" style="text-align:center">↺ recomeçar</button>';
+    $("ttC").querySelectorAll("button").forEach(b => b.onclick = e => { e.stopPropagation(); if (b.dataset.i === "r") return ini(); roda(+b.dataset.i, b); }); }
+  function roda(i, b){
+    const t = $("ttT"); t.insertAdjacentHTML("beforeend", CMD[i][0].replace(/</g,"&lt;").replace(/>/g,"&gt;") + "\n");
+    let x, bom = true;
+    if (i === 0) { if (st.pasta) { sai("A subdirectory or file biblioteca already exists.", "e"); x = "A pasta <b>já existe</b>. Não precisa criar de novo."; bom = false; } else { st.pasta = true; x = "<code>mkdir</code> = <b>make directory</b>: criou a pasta do projeto."; } }
+    if (i === 1) { if (!st.pasta) { sai("O sistema não pode encontrar o caminho especificado.", "e"); x = "Não dá para <b>entrar</b> numa pasta que <b>não existe</b>. Primeiro <code>mkdir</code>!"; bom = false; } else { st.dentro = true; x = "<code>cd</code> = <b>change directory</b>: agora estamos <b>dentro</b> da pasta. Repare no caminho mudando. 👀"; } }
+    if (i === 2) { if (!st.dentro) { sai("(criou a venv em C:\\Users\\aluno... 😬)", "e"); x = "Cuidado: você criou a venv <b>fora</b> da pasta do projeto. Entre na pasta com <code>cd</code> primeiro."; bom = false; } else { st.venv = true; x = "Criou a <b>venv</b>: uma “caixinha” só deste projeto, para guardar as bibliotecas dele."; } }
+    if (i === 3) { if (!st.venv) { sai("'venv\\Scripts\\activate' não é reconhecido como um comando interno.", "e"); x = "Não existe venv para ligar ainda! Crie com <code>python -m venv venv</code>."; bom = false; } else { st.ativa = true; x = "Venv <b>ligada</b>! Viu o <b>(venv)</b> no começo da linha? É o sinal de que estamos dentro da caixinha."; } }
+    if (i === 4) { if (!st.ativa) { sai("Successfully installed flask-3.1 (no Python do computador inteiro 😬)", "e"); x = "Instalou, mas <b>fora da venv</b> — foi para o computador todo. Ligue a venv antes do <code>pip install</code>."; bom = false; } else { sai("Collecting flask ...\nSuccessfully installed flask-3.1 jinja2 werkzeug ...", "c"); st.flask = true; x = "O <b>pip</b> baixou o Flask da internet e guardou <b>dentro da venv</b>. 📦"; } }
+    if (i === 5) { if (!st.flask) { sai("(requirements.txt vazio)", "e"); x = "O arquivo foi criado <b>vazio</b>: ainda não há bibliotecas instaladas na venv."; bom = false; } else { st.req = true; x = "<code>pip freeze</code> lista o que está instalado e o <code>&gt;</code> salva no <b>requirements.txt</b>. É a “lista de compras” do projeto."; } }
+    if (i === 6) { if (!st.flask) { sai("Traceback (most recent call last):\n  File \"app.py\", line 1, in <module>\n    from flask import Flask\nModuleNotFoundError: No module named 'flask'", "e"); x = "<b>ModuleNotFoundError</b>: o Python não achou o Flask. " + (st.ativa ? "Falta o <code>pip install flask</code>." : "A venv está <b>desligada</b> ou o Flask não foi instalado."); bom = false; } else { sai(" * Running on http://127.0.0.1:5000\n * Debug mode: on", "p"); st.rodou = true; x = "🎉 <b>Servidor no ar!</b> Abra <code>http://127.0.0.1:5000</code> no navegador. Para desligar: <b>Ctrl + C</b>."; } }
+    if (bom) st.ok.add(i); else { b.classList.add("x"); setTimeout(() => b.classList.remove("x"), 500); }
+    prompt(); t.scrollTop = t.scrollHeight;
+    $("ttX").innerHTML = (bom ? "✅ " : "⚠️ ") + x;
+    desenha(); if (i === 6 && bom) conf($("ttX"));
+  }
+  Deck.on("treino", { entra: ini });
+  if (typeof resetaQuiz === "function") Deck.on("quizm2", { entra: resetaQuiz });
+
+  /* ---- navegador x servidor ---- */
+  const URLS = ["127.0.0.1:5000/", "localhost:5000/", "localhost:5000/livros", "localhost:8000/"];
+  let on = true, url = 0, log = [];
+  function hora(){ const d = new Date(); return d.toTimeString().slice(0, 8); }
+  function nini(){ on = true; url = -1; log = [' * Running on <span class="g">http://127.0.0.1:5000</span>', ' * Debug mode: on']; nb(); $("nsP").className = "ns-pg"; $("nsP").innerHTML = '<span style="color:#999">Escolha um endereço na barra ☝️</span>'; $("nsX").innerHTML = "À esquerda, o <b>navegador</b> (cliente). À direita, o <b>terminal</b> rodando o seu <code>app.py</code> (servidor). Clique num endereço!"; nl(); }
+  function nb(){ $("nsB").innerHTML = "🔒 " + URLS.map((u, i) => '<button class="vv-btn' + (i === url ? ' on' : '') + '" data-u="' + i + '">' + u + '</button>').join(""); $("nsB").querySelectorAll("button").forEach(b => b.onclick = e => { e.stopPropagation(); abre(+b.dataset.u); });
+    $("nsOn").textContent = on ? "● ligado" : "○ desligado"; $("nsOn").classList.toggle("off", !on); }
+  function nl(){ $("nsL").innerHTML = log.join("\n"); $("nsL").scrollTop = 1e9; }
+  function abre(i){
+    url = i; const p = $("nsP"), rota = URLS[i].split("5000")[1];
+    if (!on || i === 3) {
+      p.className = "ns-pg err"; p.innerHTML = '<h1>😕 Não é possível acessar esse site</h1>' + URLS[i] + ' recusou a conexão.<small>ERR_CONNECTION_REFUSED</small>';
+      $("nsX").innerHTML = i === 3 ? "Ninguém está “ouvindo” na porta <b>8000</b>. O Flask está na porta <b>5000</b>. A <b>porta</b> é como o número do apartamento: endereço certo, porta errada = ninguém atende." : "O servidor está <b>desligado</b>. Ninguém responde! Ligue de novo (<code>python app.py</code>) com o botão do terminal.";
+    } else if (rota === "/") {
+      p.className = "ns-pg"; p.innerHTML = 'Olá, servidor!';
+      log.push('127.0.0.1 - - [' + hora() + '] "<span class="y">GET / HTTP/1.1</span>" <span class="g">200</span> -');
+      $("nsX").innerHTML = "Funcionou! O navegador pediu <code>GET /</code>, o Flask achou a rota <code>@app.route(\"/\")</code> e devolveu <b>“Olá, servidor!”</b>. Veja a linha nova no terminal: <b>200</b>. " + (i === 1 ? "<b>localhost</b> e <b>127.0.0.1</b> são a mesma coisa: “este computador”." : "");
+      conf(p);
+    } else {
+      p.className = "ns-pg err"; p.innerHTML = '<h1>Not Found</h1>The requested URL was not found on the server.';
+      log.push('127.0.0.1 - - [' + hora() + '] "<span class="y">GET /livros HTTP/1.1</span>" <span class="r">404</span> -');
+      $("nsX").innerHTML = "O servidor está ligado, mas <b>não existe</b> rota <code>/livros</code> no nosso app (só tem <code>/</code>). Resultado: <b>404</b>. Nas próximas aulas vamos criar essa rota!";
+    }
+    nb(); nl();
+  }
+  $("nsOn").onclick = e => { e.stopPropagation(); on = !on; log.push(on ? ' * Running on <span class="g">http://127.0.0.1:5000</span>' : '<span class="r">^C</span>  (Ctrl + C: servidor desligado)'); nb(); nl();
+    $("nsX").innerHTML = on ? "Servidor <b>ligado</b> de novo. Pode testar!" : "Você apertou <b>Ctrl + C</b> no terminal: o servidor <b>parou</b>. Tente abrir um endereço agora…"; };
+  Deck.on("navsrv", { entra: nini });
+})();
+</script>
+<!-- /VIVO:js -->
 </body>
 </html>
