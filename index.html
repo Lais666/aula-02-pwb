@@ -6,488 +6,234 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Aula 02 — Preparando o ambiente | Programação Web Back-end</title>
 <link rel="stylesheet" href="deck/deck.css?v=2">
-<style>
-  :root { --teal:#0A8A94; --ambar:#C26A00; }
-  .slide img { display:block }
-  .bg-img { left:0; top:0; width:1600px; height:900px; object-fit:cover; }
-  .veu { left:0; top:0; width:1600px; height:900px; background:linear-gradient(90deg, rgba(240,240,236,.97) 0%, rgba(240,240,236,.9) 42%, rgba(240,240,236,0) 75%); }
-  .sub { font:500 30px/1.35 var(--txt); color:var(--tinta2); }
-  .fallback { background:linear-gradient(135deg,var(--acento2),var(--papel2)); }
-  .btn { all:unset; cursor:pointer; padding:20px 34px; border-radius:16px; background:var(--acento); color:#fff; font:800 26px var(--txt); box-shadow:0 14px 30px -16px var(--acento); transition:transform .2s var(--mola) }
-  .btn:hover { transform:translateY(-3px) scale(1.03) }
-  .btn.sec { background:var(--tinta); box-shadow:none }
-
-  /* ---------- QUIZ (componente) ---------- */
-  .quiz { display:grid; gap:16px; }
-  .op { all:unset; box-sizing:border-box; cursor:pointer; background:var(--branco); border:3px solid var(--linha); border-radius:18px; padding:22px 26px; font:700 28px/1.25 var(--txt); color:var(--tinta); display:flex; gap:16px; align-items:center; transition:transform .25s var(--mola), border-color .2s, background .2s; box-shadow:0 10px 24px -18px rgba(0,0,0,.4); }
-  .op:hover { transform:translateY(-4px); border-color:var(--tinta) }
-  .op .l { flex:none; width:46px; height:46px; border-radius:12px; display:grid; place-items:center; background:var(--papel2); font:800 22px var(--mono); }
-  .op code { font:700 26px var(--mono) }
-  .op.certo { background:#E3F5EA; border-color:var(--ok); animation:boing .5s var(--mola) }
-  .op.certo .l { background:var(--ok); color:#fff }
-  .op.errado { background:#FDECEC; border-color:var(--acento); animation:treme .45s }
-  .op.errado .l { background:var(--acento); color:#fff }
-  .quiz.resolvido .op:not(.certo) { opacity:.45 }
-  @keyframes boing { 40% { transform:scale(1.06) } }
-  @keyframes treme { 20%,60% { transform:translateX(-10px) } 40%,80% { transform:translateX(10px) } }
-  .explica { opacity:0; transform:translateY(16px); transition:.5s var(--ease); background:var(--tinta); color:#fff; border-radius:18px; padding:22px 28px; font:500 26px/1.4 var(--txt); }
-  .explica b { color:#FFB4B7 }
-  .explica.ve { opacity:1; transform:none }
-  .qtag { font:800 22px/1 var(--mono); letter-spacing:.2em; color:var(--acento); }
-  .qpergunta { font:400 66px/1.05 var(--tit); text-transform:uppercase; color:var(--tinta); }
-  .confete { position:fixed; width:12px; height:18px; z-index:999; pointer-events:none; }
-  .quizslide .qtag { left:96px; top:110px }
-  .quizslide .qpergunta { left:96px; top:150px; width:1400px }
-  .quizslide .quiz { left:96px; top:390px; width:860px }
-  .quizslide .explica { left:1010px; top:390px; width:494px }
-
-  /* ---------- CAPA ---------- */
-  #capa .bg-img { animation: kb 18s ease-in-out infinite alternate; }
-  @keyframes kb { to { transform: scale(1.08) translate(-20px,-10px); } }
-  #capa .olho { left:96px; top:250px; font:700 22px/1 var(--mono); letter-spacing:.3em; color:var(--acento); }
-  #capa h1 { left:88px; top:300px; font-size:150px; }
-  #capa h1 span { display:block }
-  #capa .sub { left:96px; top:640px; width:640px; }
-  #capa .term { left:96px; top:790px; font:500 22px/1 var(--mono); color:var(--tinta2); }
-
-  /* ---------- REVISÃO ---------- */
-  #revisao .qpergunta { font-size:80px }
-
-  /* ---------- AMBIENTE ---------- */
-  #ambiente .foto { left:96px; top:290px; width:820px; height:520px }
-  #ambiente .lado { left:970px; top:290px; width:534px; display:grid; gap:16px }
-  .item { display:flex; gap:18px; align-items:center; background:var(--branco); border-radius:18px; padding:18px 22px; box-shadow:var(--sombra); }
-  .item .bola { flex:none; width:60px; height:60px; border-radius:50%; display:grid; place-items:center; font-size:30px; }
-  .item b { display:block; font:800 26px var(--txt) }
-  .item span { font:500 21px/1.3 var(--txt); color:var(--cinza) }
-
-  /* ---------- INSTALAÇÃO (checklist) ---------- */
-  #instala .checks { left:96px; top:300px; width:900px; display:grid; gap:16px }
-  .chk { all:unset; cursor:pointer; display:flex; gap:22px; align-items:center; background:var(--branco); border:3px solid var(--linha); border-radius:18px; padding:20px 26px; font:700 28px/1.3 var(--txt); transition:.3s var(--ease) }
-  .chk small { display:block; font:500 21px var(--txt); color:var(--cinza) }
-  .chk .cx2 { flex:none; width:46px; height:46px; border-radius:12px; border:3px solid var(--tinta); display:grid; place-items:center; font:900 28px var(--txt); color:transparent; transition:.3s var(--mola) }
-  .chk.feito { border-color:var(--ok); background:#F1FAF4 }
-  .chk.feito .cx2 { background:var(--ok); border-color:var(--ok); color:#fff; transform:rotate(-8deg) scale(1.1) }
-  #instala .medidor { left:1060px; top:300px; width:444px; height:444px; }
-  #instala .medidor svg { width:100%; height:100% }
-  #instala .medidor .pct { position:absolute; inset:0; display:grid; place-items:center; font:400 110px var(--tit); color:var(--tinta) }
-  #instala .dica2 { left:1060px; top:770px; width:444px; font:600 22px/1.3 var(--txt); color:var(--cinza); text-align:center }
-
-  /* ---------- IDE HOTSPOTS ---------- */
-  #ide .janela { left:96px; top:280px; width:960px; height:560px; border-radius:20px; background:#1E1F22; box-shadow:var(--sombra); overflow:hidden; }
-  #ide .barra { height:40px; background:#2B2D30; display:flex; gap:10px; align-items:center; padding:0 18px }
-  #ide .barra i { width:14px; height:14px; border-radius:50%; background:#555 } #ide .barra i:first-child { background:var(--acento) }
-  #ide .barra b { margin-left:14px; color:#C9CCC5; font:700 17px var(--mono) }
-  .hs { all:unset; position:absolute; cursor:pointer; box-sizing:border-box; border:3px dashed transparent; border-radius:10px; transition:.25s; }
-  .hs:hover, .hs.on { border-color:#FFB4B7; background:rgba(215,20,29,.12) }
-  .hs .num { position:absolute; top:-16px; left:-16px; width:38px; height:38px; border-radius:50%; background:var(--acento); color:#fff; display:grid; place-items:center; font:800 20px var(--txt); animation:pul 1.8s infinite }
-  @keyframes pul { 0% { box-shadow:0 0 0 0 rgba(215,20,29,.6) } 70% { box-shadow:0 0 0 18px rgba(215,20,29,0) } 100% { box-shadow:none } }
-  #ide .lat { position:absolute; left:0; top:40px; width:64px; bottom:0; background:#2B2D30; display:flex; flex-direction:column; gap:22px; align-items:center; padding-top:18px }
-  #ide .lat span { width:30px; height:30px; color:#9a9da3 }
-  #ide .exp { position:absolute; left:64px; top:40px; width:220px; bottom:0; background:#25272A; padding:18px; font:500 18px/2 var(--mono); color:#C9CCC5; box-sizing:border-box }
-  #ide .ed { position:absolute; left:284px; top:40px; right:0; height:330px; padding:22px 28px; font:500 22px/1.7 var(--mono); color:#E8E8E8; box-sizing:border-box }
-  #ide .ed .k { color:#FF8A8F } #ide .ed .s { color:#9FE3A8 } #ide .ed .f { color:#8FD3FF }
-  #ide .tm { position:absolute; left:284px; top:370px; right:0; bottom:0; background:#141517; border-top:2px solid #333; padding:16px 26px; font:500 20px/1.6 var(--mono); color:#9FE3A8; box-sizing:border-box }
-  #ide .info { left:1100px; top:280px; width:404px; min-height:300px; background:var(--branco); border-radius:22px; padding:30px; box-shadow:var(--sombra); box-sizing:border-box }
-  #ide .info h3 { font:400 46px/1 var(--tit); text-transform:uppercase; margin:0 0 14px; color:var(--acento) }
-  #ide .info p { font:500 24px/1.45 var(--txt); margin:0 }
-  #ide .cont { left:1100px; top:620px; font:700 22px var(--mono); color:var(--cinza) }
-
-  /* ---------- TERMINAL ---------- */
-  #terminal .tela { left:96px; top:290px; width:960px; height:540px; border-radius:20px; background:#141517; padding:30px 34px; box-sizing:border-box; font:500 26px/1.6 var(--mono); color:#E8E8E8; overflow:hidden; box-shadow:var(--sombra) }
-  #terminal .tela .p { color:#FF8A8F } #terminal .tela .o { color:#9FE3A8 }
-  #terminal .cmds { left:1100px; top:290px; width:404px; display:grid; gap:14px }
-  #terminal .cmd { all:unset; cursor:pointer; background:var(--branco); border-radius:16px; padding:18px 22px; box-shadow:var(--sombra); transition:transform .2s var(--mola) }
-  #terminal .cmd:hover { transform:translateX(-6px) }
-  #terminal .cmd code { display:block; font:800 26px var(--mono); color:var(--acento) }
-  #terminal .cmd span { font:500 20px var(--txt); color:var(--cinza) }
-
-  /* ---------- IMPACTO ---------- */
-  #impacto { background:var(--tinta) }
-  #impacto .mega { left:96px; top:230px; width:1408px; color:#fff; font-size:130px; line-height:1 }
-  #impacto .sub { left:96px; top:700px; color:#C9CCC5 }
-
-  /* ---------- MERCADO / PIP ---------- */
-  #mercado .foto { left:880px; top:290px; width:624px; height:520px }
-  #mercado .lista { left:96px; top:300px; width:740px }
-  #mercado .lista li { font-size:30px }
-  #pip .tela { left:96px; top:290px; width:1000px; height:300px; border-radius:20px; background:#141517; padding:30px 34px; box-sizing:border-box; font:500 26px/1.6 var(--mono); color:#E8E8E8; box-shadow:var(--sombra) }
-  #pip .tela .p { color:#FF8A8F } #pip .tela .o { color:#9FE3A8 }
-  #pip .prog { left:96px; top:620px; width:1000px; height:22px; border-radius:11px; background:var(--papel2); overflow:hidden }
-  #pip .prog i { display:block; width:0; height:100%; background:linear-gradient(90deg,var(--teal),var(--ok)); }
-  #pip .caixas { left:1140px; top:290px; width:364px; height:540px; }
-  #pip .caixa { position:absolute; left:0; width:364px; padding:18px 22px; border-radius:16px; background:var(--branco); box-shadow:var(--sombra); font:800 26px var(--mono); opacity:0; box-sizing:border-box }
-  #pip .caixa small { display:block; font:500 19px var(--txt); color:var(--cinza) }
-  #pip .caixa.cai { animation: cai .7s var(--mola) forwards }
-  @keyframes cai { from { opacity:0; transform:translateY(-120px) rotate(-6deg) } to { opacity:1; transform:none } }
-  #pip .acoes { left:96px; top:680px; display:flex; gap:16px; align-items:center }
-  #pip .acoes .chip { font-size:22px }
-
-  /* ---------- REQUIREMENTS / VENV ---------- */
-  #req .papel-lista { left:96px; top:290px; width:640px; height:540px; background:#FFFDF4; border-radius:6px; box-shadow:var(--sombra); padding:40px 50px; box-sizing:border-box; transform:rotate(-1.5deg); background-image:repeating-linear-gradient(transparent 0 58px, #E3E0D3 58px 60px); }
-  #req .papel-lista h3 { font:800 26px var(--mono); margin:0 0 26px; color:var(--acento) }
-  #req .papel-lista p { font:600 30px/60px var(--mono); margin:0 }
-  #req .lado { left:800px; top:290px; width:704px; display:grid; gap:18px }
-  #req .lado .item code { font:700 22px var(--mono); background:var(--papel2); padding:2px 8px; border-radius:6px }
-
-  /* ---------- FLASK ---------- */
-  #flask .foto { left:96px; top:290px; width:620px; height:520px }
-  #flask .lado { left:780px; top:290px; width:724px; display:grid; gap:18px }
-
-  /* ---------- CÓDIGO LINHA A LINHA ---------- */
-  #codigo .code { left:96px; top:290px; width:880px; font-size:30px; line-height:1.8 }
-  #codigo .ln { display:block; padding:0 12px; border-radius:8px; transition:background .3s, opacity .3s }
-  #codigo.foco .ln { opacity:.35 }
-  #codigo .ln.ativa { opacity:1 !important; background:rgba(215,20,29,.18) }
-  #codigo .exp { left:1020px; top:290px; width:484px; min-height:330px; background:var(--branco); border-radius:22px; padding:30px; box-sizing:border-box; box-shadow:var(--sombra) }
-  #codigo .exp .qtag { display:block; margin-bottom:12px }
-  #codigo .exp p { font:600 28px/1.4 var(--txt); margin:0 }
-  #codigo .nav { left:1020px; top:650px; display:flex; gap:12px }
-
-  /* ---------- LOCALHOST ---------- */
-  #localhost .foto { left:960px; top:290px; width:544px; height:420px }
-  #localhost .url { left:96px; top:300px; width:820px; height:96px; border-radius:48px; background:var(--branco); box-shadow:var(--sombra); display:flex; align-items:center; padding:0 40px; font:700 40px var(--mono); box-sizing:border-box }
-  #localhost .url .h { color:var(--teal) } #localhost .url .pt { color:var(--acento) }
-  #localhost .lado { left:96px; top:440px; width:820px; display:grid; gap:16px }
-
-  /* ---------- PRÁTICA ---------- */
-  #pratica .passos { left:96px; top:290px; width:1408px; display:grid; grid-template-columns:repeat(5,1fr); gap:18px }
-  #pratica .passo { background:var(--branco); border-radius:22px; padding:24px; box-shadow:var(--sombra); min-height:340px; box-sizing:border-box }
-  #pratica .passo .n { font:400 80px/1 var(--tit); color:var(--acento) }
-  #pratica .passo h3 { font:800 26px/1.2 var(--txt); margin:10px 0 }
-  #pratica .passo p { font:500 21px/1.4 var(--txt); color:var(--tinta2); margin:0 }
-  #pratica .passo code { font:700 19px var(--mono); background:var(--papel2); padding:2px 6px; border-radius:6px; word-break:break-all }
-  #pratica .navega { left:96px; top:680px; width:1408px; height:150px; border-radius:18px; background:var(--branco); box-shadow:var(--sombra); overflow:hidden }
-  #pratica .navega .bar { height:44px; background:var(--papel2); display:flex; align-items:center; padding:0 18px; font:600 20px var(--mono); color:var(--tinta2) }
-  #pratica .navega .pg { padding:20px 30px; font:800 42px var(--txt) }
-
-  /* ---------- ERROS (cartas viram) ---------- */
-  #erros .foto { left:1180px; top:120px; width:324px; height:243px }
-  #erros .cartas { left:96px; top:300px; width:1408px; display:grid; grid-template-columns:repeat(4,1fr); gap:20px }
-  .flip { all:unset; cursor:pointer; height:500px; perspective:1200px; display:block }
-  .flip .in { position:relative; width:100%; height:100%; transition:transform .7s var(--ease); transform-style:preserve-3d }
-  .flip.virou .in { transform:rotateY(180deg) }
-  .flip .f, .flip .v { position:absolute; inset:0; backface-visibility:hidden; border-radius:22px; padding:28px; box-sizing:border-box; display:flex; flex-direction:column; gap:14px }
-  .flip .f { background:#1E1F22; color:#FF8A8F; font:700 22px/1.4 var(--mono) }
-  .flip .f small { color:#9a9da3; font:600 18px var(--txt); margin-top:auto }
-  .flip .v { background:var(--branco); transform:rotateY(180deg); box-shadow:var(--sombra) }
-  .flip .v b { font:400 40px var(--tit); text-transform:uppercase; color:var(--ok) }
-  .flip .v p { font:500 22px/1.4 var(--txt); margin:0 }
-  .flip .v code { font:700 20px var(--mono); background:var(--papel2); padding:2px 6px; border-radius:6px }
-
-  /* ---------- QUIZ FINAL ---------- */
-  #final .qtag { left:96px; top:110px }
-  #final .barra-prog { left:96px; top:150px; width:1408px; height:12px; background:var(--papel2); border-radius:6px; overflow:hidden }
-  #final .barra-prog i { display:block; height:100%; width:0; background:var(--acento); transition:width .6s var(--ease) }
-  #final .qpergunta { left:96px; top:200px; width:1408px; font-size:62px }
-  #final .quiz { left:96px; top:420px; width:1408px; grid-template-columns:1fr 1fr }
-  #final .rodape { left:96px; top:770px; width:1408px; display:flex; justify-content:space-between; align-items:center }
-  #final .pts { font:400 48px var(--tit); }
-  #final .pts b { color:var(--acento) }
-  #final .resultado { left:96px; top:260px; width:1408px; text-align:center; display:none }
-  #final .resultado .mega { position:static; font-size:180px }
-  #final .resultado p { font:600 36px var(--txt) }
-
-  #fim .mega { left:96px; top:260px; font-size:150px }
-  #fim .sub { left:96px; top:620px; width:1100px }
-</style>
-<!-- VIVO:css -->
-<style>
-.vv-b2 { background:var(--tinta) !important; box-shadow:none !important }
-.vv-btn { all:unset; cursor:pointer; padding:10px 16px; border-radius:12px; background:var(--branco); color:var(--tinta); font:700 19px var(--mono); box-shadow:var(--sombra); border:3px solid transparent; transition:.2s }
-.vv-btn.on { border-color:var(--acento); color:var(--acento) }
-.vv-btn.ok { border-color:#128A4A; color:#128A4A; background:#E4F6EA }
-@keyframes vvtreme { 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)} }
-.vv-btn.x { border-color:#D7141D; background:#FDE4E5; animation:vvtreme .4s }
-/* terminal de treino */
-.tt-term { position:absolute; left:96px; top:255px; width:860px; height:440px; box-sizing:border-box; background:#0F1012; color:#E8E8E8; border-radius:18px; padding:16px 22px; font:600 17px/1.45 var(--mono); overflow:auto; box-shadow:var(--sombra); white-space:pre-wrap }
-.tt-term .p { color:#7EE2A0 } .tt-term .v { color:#FFC978 } .tt-term .e { color:#FF8A8F } .tt-term .c { color:#8a8f98 }
-.tt-cmd { position:absolute; left:980px; top:255px; width:524px; display:grid; gap:7px }
-.tt-cmd .vv-btn { font-size:16px; padding:8px 12px; text-align:left; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
-.tt-exp { position:absolute; left:96px; top:715px; width:1408px; min-height:110px; box-sizing:border-box; background:var(--tinta); color:#fff; border-radius:18px; padding:16px 24px; font:500 23px/1.4 var(--txt) }
-.tt-exp b { color:#FFC978 } .tt-exp code { font:700 20px var(--mono); color:#9FE3A8 }
-/* navegador x servidor */
-.ns-nav { position:absolute; left:96px; top:255px; width:860px; height:420px; background:#fff; border-radius:18px; box-shadow:var(--sombra); overflow:hidden; display:flex; flex-direction:column }
-.ns-bar { background:#E9EAE6; padding:12px 16px; display:flex; gap:8px; align-items:center; flex-wrap:wrap }
-.ns-bar .vv-btn { font-size:16px; padding:7px 12px }
-.ns-pg { flex:1; padding:26px 30px; font:600 30px var(--txt) }
-.ns-pg.err { color:#555; font-size:24px } .ns-pg h1 { font:800 34px var(--txt); margin:0 0 8px } .ns-pg small { display:block; font:500 19px var(--txt); color:#777; margin-top:10px }
-.ns-srv { position:absolute; left:990px; top:255px; width:514px; height:420px; box-sizing:border-box; background:#0F1012; color:#E8E8E8; border-radius:18px; padding:14px 18px; font:600 15px/1.5 var(--mono); overflow:hidden; display:flex; flex-direction:column }
-.ns-srv .top { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; color:#9aa; font-weight:800 }
-.ns-srv .top button { all:unset; cursor:pointer; padding:6px 12px; border-radius:10px; font:800 15px var(--txt); background:#1E4A2E; color:#9FE3A8 }
-.ns-srv .top button.off { background:#5A1E22; color:#FFB3B6 }
-.ns-srv .log { flex:1; overflow:auto; white-space:pre-wrap } .ns-srv .g { color:#7EE2A0 } .ns-srv .r { color:#FF8A8F } .ns-srv .y { color:#FFC978 }
-.ns-exp { position:absolute; left:96px; top:700px; width:1408px; min-height:110px; box-sizing:border-box; background:var(--tinta); color:#fff; border-radius:18px; padding:16px 24px; font:500 23px/1.4 var(--txt) }
-.ns-exp b { color:#FFC978 } .ns-exp code { font:700 20px var(--mono); color:#9FE3A8 }
-/* monte o JSON */
-.mj-ctl { position:absolute; left:96px; top:255px; width:700px; display:grid; gap:14px }
-.mj-l { background:var(--branco); border-radius:16px; box-shadow:var(--sombra); padding:12px 16px }
-.mj-l > b { display:block; font:800 16px var(--mono); color:var(--tinta2); text-transform:uppercase; margin-bottom:8px }
-.mj-l .vv-btn { font-size:18px; padding:7px 12px; margin-right:6px }
-.mj-out { position:absolute; left:830px; top:255px; width:674px; height:330px; box-sizing:border-box; background:#1E1F22; color:#E8E8E8; border-radius:18px; padding:18px 24px; font:600 22px/1.5 var(--mono); white-space:pre; border:5px solid #7EE2A0; transition:border-color .3s }
-.mj-out.bad { border-color:#FF5F57 } .mj-out .x { background:#5A1E22; color:#FFB3B6; border-radius:4px } .mj-out .k { color:#8FD3FF } .mj-out .s { color:#9FE3A8 } .mj-out .n { color:#FFC978 }
-.mj-st { position:absolute; left:830px; top:600px; width:674px; min-height:200px; box-sizing:border-box; background:var(--tinta); color:#fff; border-radius:18px; padding:16px 22px; font:500 22px/1.4 var(--txt) }
-.mj-st b { color:#FFC978 } .mj-st code { font:700 19px var(--mono); color:#9FE3A8 } .mj-st .tt { font:800 26px var(--txt); display:block; margin-bottom:6px }
-/* do banco ao JSON */
-.bj-et { position:absolute; left:96px; top:260px; width:1408px; display:grid; grid-template-columns:repeat(4,1fr); gap:18px }
-.bj-c { background:var(--branco); border-radius:18px; box-shadow:var(--sombra); padding:14px 16px; opacity:.35; transition:.4s; border:4px solid transparent; min-height:230px; box-sizing:border-box }
-.bj-c.vis { opacity:1 } .bj-c.on { border-color:var(--acento); transform:translateY(-6px) }
-.bj-c > b { display:block; font:800 20px var(--txt); margin-bottom:8px } .bj-c > b span { font-size:28px }
-.bj-c pre { margin:0; background:#1E1F22; color:#E8E8E8; border-radius:12px; padding:10px 12px; font:600 15px/1.45 var(--mono); white-space:pre-wrap }
-.bj-c pre .y { color:#FFC978 } .bj-c pre .g { color:#9FE3A8 } .bj-c pre .b { color:#8FD3FF }
-.bj-exp { position:absolute; left:96px; top:540px; width:1408px; min-height:170px; box-sizing:border-box; background:var(--tinta); color:#fff; border-radius:20px; padding:20px 28px; font:500 26px/1.4 var(--txt) }
-.bj-exp b { color:#FFC978 } .bj-exp code { font:700 22px var(--mono); color:#9FE3A8 }
-.bj-nav { position:absolute; left:96px; top:760px; display:flex; gap:14px; align-items:center; font:700 20px var(--mono); color:var(--tinta2) }
-.bj-nav .btn { padding:14px 24px; font-size:22px }
-</style>
-<!-- /VIVO:css -->
+<link rel="stylesheet" href="deck/vivo.css?v=2">
+<link rel="stylesheet" href="aula.css?v=1">
 </head>
 <body data-titulo="Programação Web Back-end · Aula 02" data-tema="papel">
 <div id="stage">
 
   <!-- 1. CAPA -->
   <section class="slide liso" id="capa" data-nome="Capa" data-sem-hud>
-    <img class="bg-img" src="img/capa.png" alt="" onerror="this.remove()">
-    <div class="veu"></div>
-    <div class="olho en" style="--d:100">// AULA 02 · PROGRAMAÇÃO WEB BACK-END</div>
-    <h1 class="mega"><span class="en" style="--d:200" data-scr>MONTANDO A</span><span class="en destaque" style="--d:380">COZINHA</span></h1>
+    <div class="olho en" style="--d:100">Aula 02 · Programação Web Back-end</div>
+    <h1 class="mega"><span class="en" style="--d:200">Montando a</span><span class="en destaque" style="--d:380">cozinha</span></h1>
     <p class="sub en" style="--d:600">Preparar o ambiente e ligar o nosso <b>primeiro servidor</b>.</p>
-    <div class="term en term-cursor" style="--d:800">&gt; prof.ª Lais Ribeiro Sinatra · DEV CODE</div>
+    <div class="term" data-digita="> prof.ª Lais Ribeiro Sinatra · DEV CODE" data-atraso="1100"></div>
+    <svg class="coz" id="cpS" viewBox="0 0 640 700"></svg>
   </section>
 
   <!-- 2. REVISÃO -->
   <section class="slide quizslide" id="revisao" data-nome="Revisão">
-    <span class="qtag en">// LEMBRA DA AULA 01?</span>
+    <span class="qtag en">LEMBRA DA AULA 01?</span>
     <div class="qpergunta en" style="--d:100">No restaurante,<br>a <span class="destaque">cozinha</span> é o…</div>
-    <div class="quiz en" style="--d:250" data-certa="1" data-explica="#rvE">
-      <button class="op"><span class="l">A</span>Front-end</button>
-      <button class="op"><span class="l">B</span>Back-end</button>
-      <button class="op"><span class="l">C</span>Cliente</button>
+    <div class="quiz" data-certa="1" data-explica="#rvE">
+      <button class="op enx" style="--d:250"><span class="l">A</span>Front-end</button>
+      <button class="op enx" style="--d:370"><span class="l">B</span>Back-end</button>
+      <button class="op enx" style="--d:490"><span class="l">C</span>Cliente</button>
     </div>
+    <div class="cena duo"><span class="a">🪑</span><span class="b">🧑‍🍳</span></div>
     <div class="explica" id="rvE">Isso! E hoje vamos <b>montar essa cozinha</b> no seu computador. 🍳</div>
   </section>
 
   <!-- 3. ROTEIRO -->
   <section class="slide" id="roteiro" data-nome="Roteiro">
-    <header class="cab"><span class="cod">// 03 · roteiro</span><h2 class="tit enx">O plano de hoje</h2></header>
-    <div class="grade4" style="left:96px;top:320px;width:1408px">
-      <div class="card canto pop" style="--d:100"><div class="icw" data-ic="pasta"></div><h3>Ambiente</h3><p>O que é e o que precisa ter.</p></div>
-      <div class="card canto pop" style="--d:250"><div class="icw" data-ic="terminal"></div><h3>Terminal</h3><p>Falar com o computador por texto.</p></div>
-      <div class="card canto pop" style="--d:400"><div class="icw" data-ic="caneta"></div><h3>Bibliotecas</h3><p>pip e a lista de compras.</p></div>
-      <div class="card canto pop" style="--d:550"><div class="icw" data-ic="foguete"></div><h3>1º servidor</h3><p>Flask rodando no seu PC!</p></div>
-    </div>
-    <div class="chip en" style="position:absolute;left:96px;top:760px;--d:700">🎯 3 quizzes + jogo final valendo pontos</div>
+    <header class="cab"><span class="cod">roteiro</span><h2 class="tit enx">O plano de hoje</h2></header>
+    <div class="impr"></div><div class="fenda"><div class="comanda" id="cmd"></div></div>
+    <div class="rl"><p class="en" style="--d:300">A comanda saiu! São <b>4 pedidos</b> para a cozinha.</p><p class="en" style="--d:3800">No fim da aula, tem um <b>servidor ligado no seu computador</b>. 🚀</p><div class="chip en" style="--d:4400">🎯 quizzes e jogo final valendo pontos</div></div>
   </section>
 
   <!-- 4. AMBIENTE -->
   <section class="slide" id="ambiente" data-nome="Ambiente de desenvolvimento">
-    <header class="cab"><span class="cod">// 04 · definição</span><h2 class="tit enx">Ambiente = cozinha montada</h2></header>
-    <figure class="foto zoom" style="margin:0"><img src="img/caixa-ferramentas.png" alt="" onerror="this.parentElement.classList.add('fallback');this.remove()"><span class="tag">tudo à mão antes de cozinhar</span></figure>
-    <div class="lado">
-      <div class="item" data-s="1"><div class="bola" style="background:#FBE4E5">🐍</div><div><b>Linguagem (Python)</b><span>O "fogão": quem faz o código funcionar.</span></div></div>
-      <div class="item" data-s="2"><div class="bola" style="background:#E0F3F4">📝</div><div><b>Editor / IDE (DEV CODE)</b><span>A bancada onde você escreve.</span></div></div>
-      <div class="item" data-s="3"><div class="bola" style="background:#EEE">⌨️</div><div><b>Terminal</b><span>Onde você dá ordens por texto.</span></div></div>
-      <div class="item" data-s="4"><div class="bola" style="background:#FFF1DC">📦</div><div><b>Bibliotecas</b><span>Ingredientes prontos que você "compra".</span></div></div>
-    </div>
+    <header class="cab"><span class="cod">definição</span><h2 class="tit enx">Ambiente = cozinha montada</h2></header>
+    <i data-passos="4"></i>
+    <div class="amb en" id="amb"><svg viewBox="0 0 1408 430" id="amS"></svg>
+      <div class="plq" data-n="1" style="left:70px"><span>Fogão</span><em>Linguagem (Python)</em></div>
+      <div class="plq" data-n="2" style="left:410px"><span>Bancada</span><em>Editor (DEV CODE)</em></div>
+      <div class="plq" data-n="3" style="left:770px"><span>Interfone</span><em>Terminal</em></div>
+      <div class="plq" data-n="4" style="left:1110px"><span>Despensa</span><em>Bibliotecas</em></div></div>
+    <div class="fala" id="amF"></div>
   </section>
 
   <!-- 5. INSTALAÇÃO -->
   <section class="slide" id="instala" data-nome="Instalação e configuração">
-    <header class="cab"><span class="cod">// 05 · instalação</span><h2 class="tit enx">Checklist de instalação</h2></header>
+    <header class="cab"><span class="cod">simulação · instale de mentirinha primeiro</span><h2 class="tit enx">Checklist de instalação</h2></header>
     <div class="checks" data-sem-clique>
-      <button class="chk"><span class="cx2">✓</span><div>Instalar o Python<small>python.org → marcar "Add Python to PATH" ⚠️</small></div></button>
-      <button class="chk"><span class="cx2">✓</span><div>Conferir a versão<small>no terminal: python --version</small></div></button>
-      <button class="chk"><span class="cx2">✓</span><div>Instalar o DEV CODE<small>DEV-CODE-Setup.exe → avançar, avançar…</small></div></button>
-      <button class="chk"><span class="cx2">✓</span><div>Entrar com sua conta GitHub<small>para salvar os projetos na nuvem</small></div></button>
+      <button class="chk"><span class="cx2">✓</span><span>Instalar o Python<small>python.org → marcar "Add Python to PATH" ⚠️</small></span></button>
+      <button class="chk"><span class="cx2">✓</span><span>Conferir a versão<small>no terminal: python --version</small></span></button>
+      <button class="chk"><span class="cx2">✓</span><span>Instalar o DEV CODE<small>DEV-CODE-Setup.exe → avançar, avançar…</small></span></button>
+      <button class="chk"><span class="cx2">✓</span><span>Entrar com sua conta GitHub<small>para salvar os projetos na nuvem</small></span></button>
+      <div class="barrinha"><i id="inB"></i></div>
     </div>
-    <div class="medidor pop" style="--d:300">
-      <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="86" fill="none" stroke="var(--papel2)" stroke-width="18"/><circle id="mArco" cx="100" cy="100" r="86" fill="none" stroke="var(--ok)" stroke-width="18" stroke-linecap="round" stroke-dasharray="540.4" stroke-dashoffset="540.4" transform="rotate(-90 100 100)" style="transition:stroke-dashoffset .7s var(--ease)"/></svg>
-      <div class="pct" id="mPct">0%</div>
-    </div>
-    <div class="dica2">clique em cada item quando a turma terminar ✔️</div>
+    <div class="jan enr" style="--d:200" data-sem-clique><div class="top"><span id="inT"></span><i>–□✕</i></div><div class="bd" id="inJ"></div></div>
+    <div class="fala" id="inF"></div>
   </section>
 
   <!-- 6. IDE -->
   <section class="slide" id="ide" data-nome="Recursos do DEV CODE">
-    <header class="cab"><span class="cod">// 06 · interface</span><h2 class="tit enx">Conhecendo o DEV CODE</h2></header>
-    <div class="janela zoom" data-sem-clique>
+    <header class="cab"><span class="cod">interface · clique em cada parte</span><h2 class="tit enx">Conhecendo o DEV CODE</h2></header>
+    <div class="dc zoom" style="--d:150" data-sem-clique>
       <div class="barra"><i></i><i></i><i></i><b>DEV CODE — meu-servidor</b></div>
-      <div class="lat"><span data-ic="pasta"></span><span data-ic="nuvem"></span><span data-ic="banco"></span><span data-ic="conversa"></span></div>
-      <div class="exp">📁 meu-servidor<br>&nbsp;├ app.py<br>&nbsp;├ requirements.txt<br>&nbsp;└ .venv</div>
-      <div class="ed"><span class="k">from</span> flask <span class="k">import</span> Flask<br>app = <span class="f">Flask</span>(__name__)<br><br><span class="f">@app.route</span>(<span class="s">"/"</span>)<br><span class="k">def</span> <span class="f">inicio</span>():<br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">return</span> <span class="s">"Olá!"</span></div>
-      <div class="tm">&gt; python app.py<br>* Running on http://127.0.0.1:5000</div>
-      <button class="hs" data-i="0" style="left:64px;top:40px;width:220px;height:520px"><span class="num">1</span></button>
-      <button class="hs" data-i="1" style="left:284px;top:40px;width:676px;height:330px"><span class="num">2</span></button>
-      <button class="hs" data-i="2" style="left:284px;top:370px;width:676px;height:190px"><span class="num">3</span></button>
-      <button class="hs" data-i="3" style="left:0;top:40px;width:64px;height:520px"><span class="num" style="left:12px;top:auto;bottom:12px">4</span></button>
+      <button class="hs lat" data-i="3"><span data-ic="pasta"></span><span data-ic="nuvem"></span><span data-ic="banco"></span><span data-ic="conversa"></span><em>4</em></button>
+      <button class="hs exp" data-i="0"><span id="idE"></span><em>1</em></button>
+      <button class="hs edt" data-i="1"><pre class="cd" id="idC"></pre><em>2</em></button>
+      <button class="hs trm" data-i="2"><pre class="cd" id="idT"></pre><em>3</em></button>
+      <div class="popf" id="idP"></div>
     </div>
-    <div class="info en" style="--d:300"><h3 id="iT">Clique nos números</h3><p id="iP">Cada parte do DEV CODE tem uma função. Vamos descobrir!</p></div>
-    <div class="cont" id="iC">0/4 descobertos</div>
+    <div class="info"><h3 id="iT"></h3><p id="iP"></p></div>
+    <div class="cont" id="iC"></div>
   </section>
 
   <!-- 7. QUIZ 1 -->
   <section class="slide quizslide" id="quiz1" data-nome="Quiz 1">
-    <span class="qtag en">// QUIZ 1</span>
+    <span class="qtag en">QUIZ 1</span>
     <div class="qpergunta en" style="--d:100">Onde eu digito o comando<br><span class="destaque">pip install flask</span>?</div>
-    <div class="quiz en" style="--d:250" data-certa="2" data-explica="#q1e">
-      <button class="op"><span class="l">A</span>No navegador (Chrome)</button>
-      <button class="op"><span class="l">B</span>Dentro do arquivo app.py</button>
-      <button class="op"><span class="l">C</span>No terminal</button>
-      <button class="op"><span class="l">D</span>No Word</button>
+    <div class="quiz q4" data-certa="2" data-explica="#q1e">
+      <button class="op enx" style="--d:250"><span class="l">A</span>No navegador (Chrome)</button>
+      <button class="op enx" style="--d:350"><span class="l">B</span>Dentro do arquivo app.py</button>
+      <button class="op enx" style="--d:450"><span class="l">C</span>No terminal</button>
+      <button class="op enx" style="--d:550"><span class="l">D</span>No Word</button>
     </div>
+    <div class="cena ed enr" style="--d:300"><div class="aba"><i></i><i></i><i></i><b>Terminal</b></div><pre class="cd"></pre></div>
     <div class="explica" id="q1e">Comandos vão no <b>terminal</b>. No arquivo <b>.py</b> fica o código do programa.</div>
   </section>
 
   <!-- 8. TERMINAL -->
   <section class="slide" id="terminal" data-nome="Terminal sem medo">
-    <header class="cab"><span class="cod">// 08 · terminal</span><h2 class="tit enx">Terminal sem medo</h2></header>
-    <div class="tela en" id="tTela" style="--d:150"><span class="p">C:\aulas&gt;</span> <span class="term-cursor"></span></div>
-    <div class="cmds" data-sem-clique>
-      <button class="cmd" data-c="python --version"><code>python --version</code><span>qual Python eu tenho?</span></button>
-      <button class="cmd" data-c="mkdir meu-servidor"><code>mkdir pasta</code><span>cria uma pasta</span></button>
-      <button class="cmd" data-c="cd meu-servidor"><code>cd pasta</code><span>entra na pasta</span></button>
-      <button class="cmd" data-c="dir"><code>dir</code><span>mostra o que tem aqui</span></button>
-      <button class="cmd" data-c="cls"><code>cls</code><span>limpa a tela</span></button>
-    </div>
+    <header class="cab"><span class="cod">simulação · digite de verdade</span><h2 class="tit enx">Terminal sem medo</h2></header>
+    <div class="ed tl enx" style="--d:150"><div class="aba"><i></i><i></i><i></i><b>Prompt de Comando</b></div><div id="tT"></div></div>
+    <div class="jan tr enr" style="--d:250"><div class="top">📁 O que o Windows mostra<i>–□✕</i></div><div class="bd"><div id="tA"></div></div></div>
+    <div class="fala" id="tF"></div>
+    <div class="fila" data-sem-clique id="tC"><button class="esc" data-c="python --version">python --version</button><button class="esc" data-c="mkdir meu-servidor">mkdir meu-servidor</button><button class="esc" data-c="cd meu-servidor">cd meu-servidor</button><button class="esc" data-c="dir">dir</button><button class="esc" data-c="cls">cls</button></div>
   </section>
 
-  <!-- 9. IMPACTO -->
-<!-- VIVO:treino -->
+  <!-- 9. TREINO -->
   <section class="slide" id="treino" data-nome="Terminal de treino">
-    <header class="cab"><span class="cod">// simulação · sem medo de errar</span><h2 class="tit enx">Terminal de treino</h2></header>
-    <div class="tt-term" id="ttT"></div>
-    <div class="tt-cmd" data-sem-clique id="ttC"></div>
-    <div class="tt-exp" id="ttX"></div>
+    <header class="cab"><span class="cod">missão · monte um projeto do zero</span><h2 class="tit enx">Terminal de treino</h2></header>
+    <div class="ed tl enx" style="--d:150"><div class="aba"><i></i><i></i><i></i><b>Prompt de Comando</b></div><div id="ttT"></div></div>
+    <div class="jan tr enr" style="--d:250"><div class="top">📁 Seu computador<i>–□✕</i></div><div class="bd"><div id="ttA"></div></div></div>
+    <div class="fala" id="ttX"></div>
+    <div class="fila mis" data-sem-clique id="ttC"></div>
   </section>
 
   <section class="slide quizslide" id="quizm2" data-nome="Pausa rápida">
-    <span class="qtag en">// PAUSA RÁPIDA</span>
+    <span class="qtag en">PAUSA RÁPIDA</span>
     <div class="qpergunta en" style="--d:100">Apareceu <span class="destaque">No module named 'flask'</span>.<br>O que faltou?</div>
-    <div class="quiz en" style="--d:250" data-certa="0" data-explica="#qm2e">
-      <button class="op"><span class="l">A</span>Instalar: pip install flask</button>
-      <button class="op"><span class="l">B</span>Reiniciar o computador</button>
-      <button class="op"><span class="l">C</span>Apagar o app.py</button>
+    <div class="quiz" data-certa="0" data-explica="#qm2e">
+      <button class="op enx" style="--d:250"><span class="l">A</span>Instalar: pip install flask</button>
+      <button class="op enx" style="--d:370"><span class="l">B</span>Reiniciar o computador</button>
+      <button class="op enx" style="--d:490"><span class="l">C</span>Apagar o app.py</button>
     </div>
+    <div class="cena ed enr" style="--d:300"><div class="aba"><i></i><i></i><i></i><b>Terminal</b></div><pre class="cd"></pre></div>
     <div class="explica" id="qm2e">O Python não achou a biblioteca. Com a <b>venv ativada</b>, rode <b>pip install flask</b> e tente de novo.</div>
   </section>
-<!-- /VIVO:treino -->
+
+  <!-- 10. IMPACTO -->
   <section class="slide liso" id="impacto" data-nome="Impacto" data-sem-hud>
-    <h1 class="mega"><span class="en">Ninguém faz bolo</span><br><span class="en destaque" style="--d:250">plantando o trigo.</span></h1>
-    <p class="sub en" style="--d:600">Programador também não começa do zero: a gente usa <b style="color:#fff">bibliotecas</b> prontas.</p>
+    <h1 class="mega"><span class="en">Ninguém faz bolo</span><span class="en destaque" style="--d:250">plantando o trigo.</span></h1>
+    <div class="cor en" style="--d:700"><span id="imA">🌱</span><div class="barrinha"><i id="imB"></i></div><b id="imC"></b></div>
+    <div class="cor c2 en" style="--d:900"><span id="imD">🛒</span><div class="barrinha"><i id="imE"></i></div><b id="imG"></b></div>
+    <p class="sub en" style="--d:1200">Programador também não começa do zero: a gente usa <b>bibliotecas</b> prontas.</p>
   </section>
 
-  <!-- 10. MERCADO -->
+  <!-- 11. MERCADO -->
   <section class="slide" id="mercado" data-nome="Bibliotecas">
-    <header class="cab"><span class="cod">// 10 · dependências</span><h2 class="tit enx">Bibliotecas = ingredientes prontos</h2></header>
-    <ul class="lista">
-      <li data-s="1">📦 <b>Biblioteca</b>: código pronto que alguém já fez</li>
-      <li data-s="2">🏪 <b>PyPI</b>: o "mercado" com +700 mil pacotes</li>
-      <li data-s="3">🛒 <b>pip</b>: o carrinho que busca e instala</li>
-      <li data-s="4">🔗 <b>Dependência</b>: algo que seu projeto precisa pra funcionar</li>
-    </ul>
-    <figure class="foto zoom" style="--d:300;margin:0"><img src="img/mercado.png" alt="" onerror="this.parentElement.classList.add('fallback');this.remove()"><span class="tag">pypi.org · o mercado do Python</span></figure>
+    <header class="cab"><span class="cod">dependências · o que você precisa?</span><h2 class="tit enx">Bibliotecas = ingredientes prontos</h2></header>
+    <div class="ped" data-sem-clique id="mkP"><button class="esc" data-b="flask">Quero criar um servidor</button><button class="esc" data-b="requests">Quero buscar dados em outro site</button><button class="esc" data-b="pillow">Quero mexer em imagens</button><button class="esc" data-b="matplotlib">Quero fazer gráficos</button></div>
+    <div class="merc en" style="--d:200"><div class="placa">🏪 PyPI <small>pypi.org · o "mercado" com +700 mil pacotes</small></div><div class="prat" id="mkS"></div><div class="chao"></div><div class="carr" id="mkC">🛒</div><div class="casa" id="mkH"><b>Seu projeto</b><div></div></div></div>
+    <div class="dfs"><div data-s="1">📦 <b>Biblioteca</b><span>código pronto que alguém já fez</span></div><div data-s="2">🏪 <b>PyPI</b><span>o mercado dos pacotes</span></div><div data-s="3">🛒 <b>pip</b><span>o carrinho que busca e instala</span></div><div data-s="4">🔗 <b>Dependência</b><span>algo que seu projeto precisa pra funcionar</span></div></div>
   </section>
 
-  <!-- 11. PIP -->
+  <!-- 12. PIP -->
   <section class="slide" id="pip" data-nome="pip install">
-    <header class="cab"><span class="cod">// 11 · na prática</span><h2 class="tit enx">pip install flask</h2></header>
-    <div class="tela en" id="pTela" style="--d:150"><span class="p">C:\meu-servidor&gt;</span> <span class="term-cursor"></span></div>
-    <div class="prog"><i id="pBar"></i></div>
-    <div class="caixas" id="pCx"></div>
-    <div class="acoes" data-sem-clique><button class="btn" id="bPip">▶ Instalar</button><span class="chip">o pip traz o Flask <b>e</b> o que o Flask precisa</span></div>
+    <header class="cab"><span class="cod">na prática</span><h2 class="tit enx">pip install flask</h2></header>
+    <div class="ed enx" style="--d:150"><div class="aba"><i></i><i></i><i></i><b>Terminal</b><button class="btn" id="bPip" data-sem-clique>▶ Instalar</button></div><div id="pT"></div></div>
+    <div class="gra" id="pG"><svg viewBox="0 0 640 470"></svg></div>
+    <div class="fala" id="pF"></div>
   </section>
 
-  <!-- 12. REQUIREMENTS / VENV -->
+  <!-- 13. REQUIREMENTS / VENV -->
   <section class="slide" id="req" data-nome="requirements e venv">
-    <header class="cab"><span class="cod">// 12 · organização</span><h2 class="tit enx">Lista de compras e cozinha própria</h2></header>
-    <div class="papel-lista enx" style="--d:150"><h3>requirements.txt</h3><p>flask</p><p>requests</p><p>python-dotenv</p><p style="color:var(--cinza)">…</p></div>
-    <div class="lado">
-      <div class="item" data-s="1"><div class="bola" style="background:#FFF1DC">📝</div><div><b>requirements.txt</b><span>A lista de compras: quem pegar o projeto instala tudo com <code>pip install -r requirements.txt</code></span></div></div>
-      <div class="item" data-s="2"><div class="bola" style="background:#E0F3F4">🏠</div><div><b>venv (ambiente virtual)</b><span>Uma cozinha só do projeto: os ingredientes de um não bagunçam o outro.</span></div></div>
-      <div class="item" data-s="3"><div class="bola" style="background:#FBE4E5">✨</div><div><b>No DEV CODE</b><span>O projeto Python já vem com a <code>.venv</code> pronta. Menos trabalho!</span></div></div>
-    </div>
+    <header class="cab"><span class="cod">organização</span><h2 class="tit enx">Lista de compras e cozinha própria</h2></header>
+    <i data-passos="2"></i>
+    <div class="abas" data-sem-clique><button class="esc">📝 requirements.txt</button><button class="esc">😬 Sem venv</button><button class="esc">🏠 Com venv</button></div>
+    <div class="rq" id="rq"></div>
+    <div class="fala" id="rqF"></div>
   </section>
 
-  <!-- 13. QUIZ 2 -->
+  <!-- 14. QUIZ 2 -->
   <section class="slide quizslide" id="quiz2" data-nome="Quiz 2">
-    <span class="qtag en">// QUIZ 2</span>
+    <span class="qtag en">QUIZ 2</span>
     <div class="qpergunta en" style="--d:100">Qual comando instala<br>a biblioteca <span class="destaque">requests</span>?</div>
-    <div class="quiz en" style="--d:250" data-certa="1" data-explica="#q2e">
-      <button class="op"><span class="l">A</span><code>python requests</code></button>
-      <button class="op"><span class="l">B</span><code>pip install requests</code></button>
-      <button class="op"><span class="l">C</span><code>download requests</code></button>
-      <button class="op"><span class="l">D</span><code>cd requests</code></button>
+    <div class="quiz q4" data-certa="1" data-explica="#q2e">
+      <button class="op enx" style="--d:250"><span class="l">A</span><code>python requests</code></button>
+      <button class="op enx" style="--d:350"><span class="l">B</span><code>pip install requests</code></button>
+      <button class="op enx" style="--d:450"><span class="l">C</span><code>download requests</code></button>
+      <button class="op enx" style="--d:550"><span class="l">D</span><code>cd requests</code></button>
     </div>
+    <div class="cena ed enr" style="--d:300"><div class="aba"><i></i><i></i><i></i><b>Terminal</b></div><pre class="cd"></pre></div>
     <div class="explica" id="q2e">A receita é sempre <b>pip install</b> + nome do pacote. 🛒</div>
   </section>
 
-  <!-- 14. FLASK -->
+  <!-- 15. FLASK -->
   <section class="slide" id="flask" data-nome="O que é Flask">
-    <header class="cab"><span class="cod">// 14 · framework</span><h2 class="tit enx">Flask: um kit pronto de servidor</h2></header>
-    <figure class="foto zoom" style="margin:0"><img src="img/servidor-casa.png" alt="" onerror="this.parentElement.classList.add('fallback');this.remove()"><span class="tag">seu servidor, na sua casa</span></figure>
-    <div class="lado">
-      <div class="item" data-s="1"><div class="bola" style="background:#FBE4E5">🧰</div><div><b>Framework</b><span>Um kit com as peças principais já montadas. Você só completa.</span></div></div>
-      <div class="item" data-s="2"><div class="bola" style="background:#E0F3F4">🪶</div><div><b>Flask é leve</b><span>Poucas linhas e já temos um servidor funcionando.</span></div></div>
-      <div class="item" data-s="3"><div class="bola" style="background:#FFF1DC">🌍</div><div><b>Usado de verdade</b><span>Empresas usam Flask para criar APIs e sites.</span></div></div>
-    </div>
+    <header class="cab"><span class="cod">framework</span><h2 class="tit enx">Flask: um kit pronto de servidor</h2></header>
+    <i data-passos="3"></i>
+    <div class="fk" id="fk"><div class="kit" id="fkK"><b>FLASK</b><div class="furos"></div></div></div>
+    <div class="fala" id="fkF"></div>
   </section>
 
-  <!-- 15. CÓDIGO LINHA A LINHA -->
+  <!-- 16. CÓDIGO LINHA A LINHA -->
   <section class="slide" id="codigo" data-nome="Primeiro servidor">
-    <header class="cab"><span class="cod">// 15 · app.py</span><h2 class="tit enx">Nosso 1º servidor, linha a linha</h2></header>
-<pre class="code en" style="--d:150"><span class="ln"><span class="k">from</span> flask <span class="k">import</span> Flask</span><span class="ln">app = <span class="f">Flask</span>(__name__)</span><span class="ln"> </span><span class="ln"><span class="f">@app.route</span>(<span class="s">"/"</span>)</span><span class="ln"><span class="k">def</span> <span class="f">inicio</span>():</span><span class="ln">    <span class="k">return</span> <span class="s">"Olá, servidor!"</span></span><span class="ln"> </span><span class="ln">app.<span class="f">run</span>(debug=<span class="k">True</span>)</span></pre>
-    <div class="exp en" style="--d:300"><span class="qtag" id="cN">// clique em ▶</span><p id="cP">Vamos entender cada linha, uma de cada vez.</p></div>
-    <div class="nav" data-sem-clique><button class="btn sec" id="cAnt">◀</button><button class="btn" id="cProx">▶ próxima linha</button></div>
+    <header class="cab"><span class="cod">app.py</span><h2 class="tit enx">Nosso 1º servidor, linha a linha</h2></header>
+    <i data-passos="6"></i>
+    <div class="ed enx" style="--d:150"><div class="aba"><i></i><i></i><i></i><b>app.py</b></div><div class="cdw"><div class="mira" id="cM"></div><pre class="cd" id="cC"></pre></div></div>
+    <div class="cv enr" id="cV" style="--d:300"></div>
+    <div class="fala" id="cF"></div>
   </section>
 
-  <!-- 16. LOCALHOST -->
+  <!-- 17. LOCALHOST -->
   <section class="slide" id="localhost" data-nome="localhost e porta">
-    <header class="cab"><span class="cod">// 16 · endereço</span><h2 class="tit enx">localhost:5000 — o que é isso?</h2></header>
-    <div class="url en" style="--d:150">http://<span class="h">127.0.0.1</span>:<span class="pt">5000</span>/</div>
-    <div class="lado">
-      <div class="item" data-s="1"><div class="bola" style="background:#E0F3F4">🏠</div><div><b><span style="color:var(--teal)">localhost</span> = 127.0.0.1</b><span>"Minha própria casa": o servidor está no SEU computador.</span></div></div>
-      <div class="item" data-s="2"><div class="bola" style="background:#FBE4E5">🚪</div><div><b><span style="color:var(--acento)">5000</span> = porta</b><span>O número do apartamento: em qual "porta" o Flask atende.</span></div></div>
-      <div class="item" data-s="3"><div class="bola" style="background:#FFF1DC">🔒</div><div><b>Só você vê</b><span>Por enquanto ninguém de fora acessa. Publicar é na aula 10!</span></div></div>
-    </div>
-    <figure class="foto zoom" style="--d:300;margin:0"><img src="img/servidor-casa.png" alt="" style="object-position:70% 50%" onerror="this.parentElement.classList.add('fallback');this.remove()"><span class="tag">127.0.0.1 = aqui mesmo</span></figure>
+    <header class="cab"><span class="cod">endereço · bata na porta</span><h2 class="tit enx">localhost:5000 — o que é isso?</h2></header>
+    <i data-passos="5"></i>
+    <div class="url en" id="lhU"><span>http://</span><span class="h">127.0.0.1</span><span>:</span><span class="pt">5000</span><span>/</span></div>
+    <div class="rua en" style="--d:200" id="lhR"><div class="ceu"></div><div class="predio"><div class="telh"></div><b>127.0.0.1 <small>localhost · o seu computador</small></b><div class="ports" data-sem-clique><button class="ap" data-p="3050"><b>🗄️ Firebird</b><span class="po"><u>🗄️</u><i>3050</i></span></button><button class="ap" data-p="5000"><b>🧑‍🍳 Flask</b><span class="po"><u>🧑‍🍳</u><i>5000</i></span></button><button class="ap" data-p="8000"><b>vazia</b><span class="po"><u>🕸️</u><i>8000</i></span></button></div></div><div class="muro"></div><div class="eu" id="lhE">💻<b>seu navegador</b></div><div class="amigo" id="lhA">🙋<b>amigo em outra casa</b></div></div>
+    <div class="fala" id="lhF"></div>
+    <div class="fila" data-sem-clique id="lhC"><button class="esc" data-h="127.0.0.1">127.0.0.1</button><button class="esc" data-h="localhost">localhost</button><button class="esc" data-am="1">🙋 o amigo tenta</button></div>
   </section>
 
-  <!-- 17. PRÁTICA -->
-<!-- VIVO:navsrv -->
+  <!-- 18. NAVEGADOR × SERVIDOR -->
   <section class="slide" id="navsrv" data-nome="Navegador × servidor">
-    <header class="cab"><span class="cod">// simulação · os dois lados</span><h2 class="tit enx">Abra o seu servidor</h2></header>
-    <div class="ns-nav en" style="--d:150"><div class="ns-bar" data-sem-clique id="nsB"></div><div class="ns-pg" id="nsP"></div></div>
-    <div class="ns-srv en" style="--d:250"><div class="top" data-sem-clique>TERMINAL · python app.py <button id="nsOn">● ligado</button></div><div class="log" id="nsL"></div></div>
-    <div class="ns-exp" id="nsX"></div>
+    <header class="cab"><span class="cod">simulação · os dois lados</span><h2 class="tit enx">Abra o seu servidor</h2></header>
+    <form class="jan nsn enx" style="--d:150" id="nsN" data-sem-clique><div class="top"><span>🌐</span><input id="nsU" spellcheck="false" autocomplete="off" aria-label="Endereço"><button class="btn">Ir</button></div><div class="bd" id="nsP"></div></form>
+    <div class="ed nss enr" style="--d:250" data-sem-clique><div class="aba"><i></i><i></i><i></i><b>python app.py</b><button class="btn" id="nsOn"></button></div><div class="nsr"><span class="k">return</span> "<input id="nsT" maxlength="26" spellcheck="false" autocomplete="off" aria-label="Texto da resposta">"</div><pre class="cd" id="nsL"></pre></div>
+    <div class="fala" id="nsX"></div>
+    <div class="fila" data-sem-clique id="nsC"><button class="esc">127.0.0.1:5000/</button><button class="esc">localhost:5000/</button><button class="esc">localhost:5000/livros</button><button class="esc">localhost:8000/</button></div>
   </section>
-<!-- /VIVO:navsrv -->
+
+  <!-- 19. PRÁTICA -->
   <section class="slide" id="pratica" data-nome="Mão na massa">
-    <header class="cab"><span class="cod">// 17 · mão na massa</span><h2 class="tit enx">Bora ligar o servidor!</h2></header>
-    <div class="passos">
-      <div class="passo" data-s="1"><div class="n">1</div><h3>Novo projeto Python</h3><p>No DEV CODE, nome: <code>meu-servidor</code></p></div>
-      <div class="passo" data-s="2"><div class="n">2</div><h3>Instale o Flask</h3><p>No terminal: <code>pip install flask</code></p></div>
-      <div class="passo" data-s="3"><div class="n">3</div><h3>Digite o app.py</h3><p>As 8 linhas do slide anterior (sem colar 😉)</p></div>
-      <div class="passo" data-s="4"><div class="n">4</div><h3>Rode ▶</h3><p>Responda a pergunta do DEV CODE</p></div>
-      <div class="passo" data-s="5"><div class="n">5</div><h3>Abra o navegador</h3><p><code>127.0.0.1:5000</code></p></div>
-    </div>
-    <div class="navega" data-s="6"><div class="bar">🔒 127.0.0.1:5000</div><div class="pg">Olá, servidor! 🎉</div></div>
+    <header class="cab"><span class="cod">mão na massa</span><h2 class="tit enx">Bora ligar o servidor!</h2></header>
+    <i data-passos="5"></i>
+    <ol class="ps" data-sem-clique>
+      <li><b>Novo projeto Python</b><p>No DEV CODE, nome: <code>meu-servidor</code></p></li>
+      <li><b>Instale o Flask</b><p>No terminal: <code>pip install flask</code></p></li>
+      <li><b>Digite o app.py</b><p>As 8 linhas do slide anterior (sem colar 😉)</p></li>
+      <li><b>Rode ▶</b><p>Responda a pergunta do DEV CODE</p></li>
+      <li><b>Abra o navegador</b><p><code>127.0.0.1:5000</code></p></li>
+    </ol>
+    <div class="ed enr" style="--d:200"><div class="aba"><i></i><i></i><i></i><b id="paT">DEV CODE</b></div><div class="pal" id="paL"></div></div>
   </section>
 
-  <!-- 18. ERROS -->
+  <!-- 20. ERROS -->
   <section class="slide" id="erros" data-nome="Erros comuns">
-    <header class="cab"><span class="cod">// 18 · erro é pista</span><h2 class="tit enx">Deu erro? Vire a carta!</h2></header>
-    <figure class="foto pop" style="margin:0;--d:200"><img src="img/erro-pista.png" alt="" onerror="this.parentElement.remove()"></figure>
-    <div class="cartas" data-sem-clique>
-      <button class="flip"><div class="in"><div class="f">'python' não é reconhecido como um comando…<small>👆 clique para ver a solução</small></div><div class="v"><b>Sem PATH</b><p>Reinstale o Python marcando <b>"Add Python to PATH"</b> e feche/abra o terminal.</p></div></div></button>
-      <button class="flip"><div class="in"><div class="f">ModuleNotFoundError: No module named 'flask'<small>👆 clique para ver a solução</small></div><div class="v"><b>Faltou instalar</b><p>Rode <code>pip install flask</code> no terminal do projeto.</p></div></div></button>
-      <button class="flip"><div class="in"><div class="f">IndentationError: expected an indented block<small>👆 clique para ver a solução</small></div><div class="v"><b>Espaço faltando</b><p>A linha do <code>return</code> precisa de 4 espaços antes. Python liga pra isso!</p></div></div></button>
-      <button class="flip"><div class="in"><div class="f">Address already in use<br>Port 5000 is in use…<small>👆 clique para ver a solução</small></div><div class="v"><b>Porta ocupada</b><p>Já tem um servidor rodando. Pare o antigo com <code>Ctrl + C</code> ou use <code>app.run(port=5001)</code>.</p></div></div></button>
-    </div>
+    <header class="cab"><span class="cod">erro é pista 🔎</span><h2 class="tit enx">Laboratório do erro</h2></header>
+    <div class="erl enx" style="--d:150" data-sem-clique><button class="esc">'python' não é reconhecido…</button><button class="esc">No module named 'flask'</button><button class="esc">IndentationError</button><button class="esc">Address already in use</button><button class="btn" id="erB">🔧 Consertar</button></div>
+    <div class="ed enr" style="--d:250"><div class="aba"><i></i><i></i><i></i><b>app.py</b></div><pre class="cd" id="erC"></pre><div class="saida" id="erO"></div></div>
+    <div class="fala" id="erF"></div>
   </section>
 
-  <!-- 19. QUIZ FINAL -->
+  <!-- 21. QUIZ FINAL -->
   <section class="slide" id="final" data-nome="Quiz final">
-    <span class="qtag">// QUIZ FINAL · <span id="fN">1</span>/5</span>
+    <span class="qtag">QUIZ FINAL · <span id="fN">1</span>/5</span>
     <div class="barra-prog"><i id="fBar"></i></div>
     <div class="qpergunta" id="fP"></div>
     <div class="quiz" id="fQ" data-sem-clique></div>
@@ -495,267 +241,16 @@
     <div class="resultado" id="fRes"><div class="mega destaque" id="fNota">5/5</div><p id="fMsg"></p><button class="btn" id="fDe" data-sem-clique>↺ Jogar de novo</button></div>
   </section>
 
-  <!-- 20. FIM -->
+  <!-- 22. FIM -->
   <section class="slide liso" id="fim" data-nome="Fim" data-sem-hud>
-    <h1 class="mega"><span class="en">Seu servidor</span><br><span class="en destaque" style="--d:200" data-digita="está no ar!" data-atraso="600"></span></h1>
-    <p class="sub en" style="--d:900">Próxima aula: <b>HTTP de verdade</b> — GET, POST, códigos de status e o Cliente de API do DEV CODE. 📬</p>
+    <h1 class="mega"><span class="en">Seu servidor</span><span class="destaque" data-digita="está no ar!" data-atraso="600"></span></h1>
+    <p class="sub en" style="--d:1500">Próxima aula: <b>HTTP de verdade</b>. GET, POST, códigos de status e o Cliente de API do DEV CODE. 📬</p>
+    <div class="fz en" style="--d:1700"><span data-fig="cel" id="fzA"></span><span data-fig="srv" id="fzB"></span></div>
   </section>
 
 </div>
 <script src="deck/deck.js?v=2"></script>
-<script>
-  // ===== Confete =====
-  function confete(x, y) {
-    const cores = ["#D7141D", "#0A8A94", "#C26A00", "#111214", "#128A4A"];
-    for (let k = 0; k < 40; k++) {
-      const c = document.createElement("i"); c.className = "confete";
-      c.style.background = cores[k % cores.length]; c.style.left = x + "px"; c.style.top = y + "px";
-      document.body.appendChild(c);
-      const a = Math.random() * Math.PI * 2, v = 120 + Math.random() * 260;
-      c.animate([{ transform: "translate(0,0) rotate(0)", opacity: 1 },
-        { transform: `translate(${Math.cos(a) * v}px, ${Math.sin(a) * v + 260}px) rotate(${Math.random() * 720}deg)`, opacity: 0 }],
-        { duration: 1100 + Math.random() * 600, easing: "cubic-bezier(.2,.8,.3,1)" }).onfinish = () => c.remove();
-    }
-  }
-  const centro = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
-  const $ = id => document.getElementById(id);
-  const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-
-  // ===== Quiz genérico =====
-  function ligaQuiz(q, aoResponder) {
-    const certa = +q.dataset.certa, ops = [...q.querySelectorAll(".op")];
-    ops.forEach((op, n) => op.onclick = e => {
-      e.stopPropagation();
-      if (q.classList.contains("resolvido")) return;
-      if (n === certa) {
-        op.classList.add("certo"); q.classList.add("resolvido"); confete(...centro(op));
-        const ex = q.dataset.explica && document.querySelector(q.dataset.explica); if (ex) ex.classList.add("ve");
-        aoResponder && aoResponder(true);
-      } else {
-        op.classList.add("errado"); aoResponder && aoResponder(false);
-        setTimeout(() => op.classList.remove("errado"), 700);
-      }
-    });
-  }
-  document.querySelectorAll(".quiz[data-certa]").forEach(q => ligaQuiz(q));
-  function resetaQuiz(slide) {
-    slide.querySelectorAll(".quiz[data-certa]").forEach(q => { q.classList.remove("resolvido"); q.querySelectorAll(".op").forEach(o => o.classList.remove("certo", "errado")); });
-    slide.querySelectorAll(".explica").forEach(e => e.classList.remove("ve"));
-  }
-  ["revisao", "quiz1", "quiz2"].forEach(id => Deck.on(id, { entra: resetaQuiz }));
-
-  // ===== Checklist de instalação =====
-  (() => {
-    const chks = document.querySelectorAll("#instala .chk");
-    const atualiza = () => {
-      const n = document.querySelectorAll("#instala .chk.feito").length, p = n / chks.length;
-      $("mArco").style.strokeDashoffset = 540.4 * (1 - p); $("mPct").textContent = Math.round(p * 100) + "%";
-      if (n === chks.length) confete(...centro($("mPct")));
-    };
-    chks.forEach(c => c.onclick = e => { e.stopPropagation(); c.classList.toggle("feito"); atualiza(); });
-    Deck.on("instala", { entra() { chks.forEach(c => c.classList.remove("feito")); atualiza(); } });
-  })();
-
-  // ===== Hotspots do DEV CODE =====
-  (() => {
-    const info = [
-      ["Explorador", "Mostra as <b>pastas e arquivos</b> do projeto. É a sua despensa."],
-      ["Editor", "Onde você <b>escreve o código</b>. No DEV CODE, sem colar e sem IA!"],
-      ["Terminal", "Onde você <b>dá comandos</b>: instalar bibliotecas e rodar o servidor."],
-      ["Ferramentas", "Atalhos para <b>Cliente de API</b>, <b>Banco de Dados</b> e <b>GitHub</b>. Vamos usar muito!"]
-    ];
-    const vistos = new Set();
-    document.querySelectorAll("#ide .hs").forEach(h => h.onclick = e => {
-      e.stopPropagation(); const i = +h.dataset.i;
-      document.querySelectorAll("#ide .hs").forEach(x => x.classList.remove("on")); h.classList.add("on");
-      $("iT").textContent = info[i][0]; $("iP").innerHTML = info[i][1];
-      $("iT").parentElement.animate([{ transform: "scale(.96)", opacity: .4 }, { transform: "none", opacity: 1 }], { duration: 400, easing: "cubic-bezier(.3,1.4,.5,1)" });
-      vistos.add(i); $("iC").textContent = vistos.size + "/4 descobertos";
-      if (vistos.size === 4 && !h.dataset.festa) { h.dataset.festa = 1; $("iC").textContent = "🏆 4/4 — você conhece o DEV CODE!"; confete(...centro($("iC"))); }
-    });
-    Deck.on("ide", { entra() { vistos.clear(); $("iC").textContent = "0/4 descobertos"; $("iT").textContent = "Clique nos números"; $("iP").textContent = "Cada parte do DEV CODE tem uma função. Vamos descobrir!"; document.querySelectorAll("#ide .hs").forEach(x => { x.classList.remove("on"); delete x.dataset.festa; }); } });
-  })();
-
-  // ===== Terminal simulado =====
-  function digitaNoTerminal(tela, prompt, cmd, saida, pronto) {
-    const linhas = tela.querySelectorAll(".linha"); if (linhas.length > 5) linhas[0].remove();
-    const cur = tela.querySelector(".term-cursor"); if (cur) cur.remove();
-    const ln = document.createElement("div"); ln.className = "linha"; ln.innerHTML = `<span class="p">${prompt}</span> `; tela.appendChild(ln);
-    let k = 0; const t = setInterval(() => {
-      ln.insertAdjacentText("beforeend", cmd[k++]);
-      if (k >= cmd.length) { clearInterval(t); setTimeout(() => {
-        if (saida) { const o = document.createElement("div"); o.className = "o linha"; o.innerHTML = saida; tela.appendChild(o); }
-        const nv = document.createElement("div"); nv.className = "linha"; nv.innerHTML = `<span class="p">${prompt}</span> <span class="term-cursor"></span>`; tela.appendChild(nv);
-        pronto && pronto();
-      }, 250); }
-    }, 45);
-  }
-  (() => {
-    let pasta = "C:\\aulas", ocupado = false;
-    const saidas = { "python --version": "Python 3.12.4", "mkdir meu-servidor": "", "dir": "app.py&nbsp;&nbsp;requirements.txt&nbsp;&nbsp;.venv", "cls": "" };
-    const tela = $("tTela");
-    document.querySelectorAll("#terminal .cmd").forEach(b => b.onclick = e => {
-      e.stopPropagation(); if (ocupado) return; ocupado = true;
-      const c = b.dataset.c;
-      tela.querySelectorAll(".linha").forEach((l, i, a) => { if (i === a.length - 1) l.remove(); });
-      if (c === "cls") { tela.innerHTML = ""; digitaNoTerminal(tela, esc(pasta + ">"), "cls", "", () => { tela.innerHTML = `<div class="linha"><span class="p">${esc(pasta)}&gt;</span> <span class="term-cursor"></span></div>`; ocupado = false; }); return; }
-      digitaNoTerminal(tela, esc(pasta + ">"), c, saidas[c] ?? "", () => { if (c.startsWith("cd ")) { pasta += "\\" + c.slice(3); tela.lastChild.innerHTML = `<span class="p">${esc(pasta)}&gt;</span> <span class="term-cursor"></span>`; } ocupado = false; });
-    });
-    Deck.on("terminal", { entra() { pasta = "C:\\aulas"; ocupado = false; tela.innerHTML = '<div class="linha"><span class="p">C:\\aulas&gt;</span> <span class="term-cursor"></span></div>'; } });
-  })();
-
-  // ===== pip install animado =====
-  (() => {
-    const pacotes = [["flask", "o kit do servidor"], ["werkzeug", "cuida das requisições"], ["jinja2", "monta páginas HTML"], ["click", "comandos no terminal"], ["itsdangerous", "segurança"]];
-    let rodando = false;
-    const reset = () => { rodando = false; $("pTela").innerHTML = '<div class="linha"><span class="p">C:\\meu-servidor&gt;</span> <span class="term-cursor"></span></div>'; $("pBar").style.transition = "none"; $("pBar").style.width = 0; $("pCx").innerHTML = ""; $("bPip").textContent = "▶ Instalar"; };
-    $("bPip").onclick = e => {
-      e.stopPropagation(); if (rodando) return; reset(); rodando = true; $("bPip").textContent = "instalando…";
-      const tela = $("pTela"); tela.innerHTML = "";
-      digitaNoTerminal(tela, "C:\\meu-servidor&gt;", "pip install flask", "Collecting flask…", () => {
-        $("pBar").style.transition = "width 2.6s cubic-bezier(.22,1,.36,1)"; $("pBar").style.width = "100%";
-        pacotes.forEach(([n, d], i) => setTimeout(() => {
-          const c = document.createElement("div"); c.className = "caixa cai"; c.style.top = (i * 106) + "px"; c.innerHTML = `📦 ${n}<small>${d}</small>`; $("pCx").appendChild(c);
-        }, 300 + i * 450));
-        setTimeout(() => { const o = document.createElement("div"); o.className = "o"; o.textContent = "Successfully installed flask ✓"; tela.insertBefore(o, tela.lastChild); $("bPip").textContent = "✓ Instalado!"; confete(...centro($("bPip"))); }, 2800);
-      });
-    };
-    Deck.on("pip", { entra: reset });
-  })();
-
-  // ===== Código linha a linha =====
-  (() => {
-    const exps = [
-      [0, "Linha 1", "Pega o <b>Flask</b> da caixa de bibliotecas que instalamos."],
-      [1, "Linha 2", "Cria o nosso <b>app</b>: o servidor em si. Pense: \"abri o restaurante\"."],
-      [3, "Linha 4", "<b>@app.route(\"/\")</b>: quando alguém visitar o endereço principal…"],
-      [4, "Linha 5", "…execute esta <b>função</b> chamada inicio."],
-      [5, "Linha 6", "<b>return</b>: é a RESPOSTA que o servidor manda de volta. (4 espaços antes!)"],
-      [7, "Linha 8", "<b>app.run()</b>: liga o servidor! debug=True mostra erros de um jeito amigável."]
-    ];
-    let i = -1; const lns = document.querySelectorAll("#codigo .ln"), sl = $("codigo");
-    const mostra = () => {
-      lns.forEach(l => l.classList.remove("ativa"));
-      if (i < 0) { sl.classList.remove("foco"); $("cN").textContent = "// clique em ▶"; $("cP").textContent = "Vamos entender cada linha, uma de cada vez."; return; }
-      const [l, t, p] = exps[i]; sl.classList.add("foco"); lns[l].classList.add("ativa");
-      $("cN").textContent = "// " + t; $("cP").innerHTML = p;
-      $("cP").animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 350 });
-      $("cProx").textContent = i === exps.length - 1 ? "✓ entendi tudo!" : "▶ próxima linha";
-    };
-    $("cProx").onclick = e => { e.stopPropagation(); if (i < exps.length - 1) { i++; mostra(); } else confete(...centro($("cProx"))); };
-    $("cAnt").onclick = e => { e.stopPropagation(); if (i > -1) { i--; mostra(); } };
-    Deck.on("codigo", { entra() { i = -1; $("cProx").textContent = "▶ próxima linha"; mostra(); } });
-  })();
-
-  // ===== Cartas de erro =====
-  document.querySelectorAll("#erros .flip").forEach(f => f.onclick = e => { e.stopPropagation(); f.classList.toggle("virou"); });
-  Deck.on("erros", { entra() { document.querySelectorAll("#erros .flip").forEach(f => f.classList.remove("virou")); } });
-
-  // ===== Quiz final =====
-  (() => {
-    const Q = [
-      ["O que o pip faz?", ["Desenha telas", "Instala bibliotecas", "Desliga o PC", "Cria sites sozinho"], 1],
-      ["Em 127.0.0.1:5000, o 5000 é…", ["A senha", "A porta", "O ano", "A velocidade"], 1],
-      ["Pra que serve o requirements.txt?", ["Lista as bibliotecas do projeto", "Guarda senhas", "É o código do servidor", "Apaga a .venv"], 0],
-      ["Deu ModuleNotFoundError: 'flask'. O que fazer?", ["Formatar o PC", "pip install flask", "Mudar a cor do tema", "Apagar o app.py"], 1],
-      ["Qual linha LIGA o servidor Flask?", ["from flask import Flask", "@app.route(\"/\")", "app.run()", "return \"Olá\""], 2]
-    ];
-    let i = 0, pts = 0;
-    function mostra() {
-      const [p, ops, c] = Q[i];
-      $("fN").textContent = i + 1; $("fBar").style.width = (i / Q.length * 100) + "%";
-      $("fP").textContent = p; $("fProx").style.visibility = "hidden";
-      const q = $("fQ"); q.className = "quiz"; q.dataset.certa = c;
-      q.innerHTML = ops.map((o, k) => `<button class="op"><span class="l">${"ABCD"[k]}</span>${esc(o)}</button>`).join("");
-      let errou = false;
-      ligaQuiz(q, ok => { if (ok) { if (!errou) pts++; $("fPts").textContent = pts; $("fProx").style.visibility = "visible"; } else errou = true; });
-      [$("fP"), q].forEach(el => el.animate([{ opacity: 0, transform: "translateY(30px)" }, { opacity: 1, transform: "none" }], { duration: 500, easing: "cubic-bezier(.22,1,.36,1)" }));
-    }
-    function fim() {
-      ["fP", "fQ"].forEach(id => $(id).style.display = "none"); document.querySelector("#final .rodape").style.display = "none";
-      $("fBar").style.width = "100%"; $("fRes").style.display = "block"; $("fNota").textContent = pts + "/5";
-      $("fMsg").textContent = pts === 5 ? "Perfeito! Ambiente dominado 🏆" : pts >= 3 ? "Mandou bem! Revise o que errou 💪" : "Errar faz parte — bora revisar juntos 🤝";
-      for (let k = 0; k < 4; k++) setTimeout(() => confete(innerWidth * (0.2 + 0.2 * k), innerHeight / 3), k * 200);
-    }
-    function reinicia() {
-      i = 0; pts = 0; $("fPts").textContent = 0; $("fRes").style.display = "none";
-      ["fP", "fQ"].forEach(id => $(id).style.display = ""); document.querySelector("#final .rodape").style.display = "";
-      mostra();
-    }
-    $("fProx").onclick = e => { e.stopPropagation(); i++; i < Q.length ? mostra() : fim(); };
-    $("fDe").onclick = e => { e.stopPropagation(); reinicia(); };
-    Deck.on("final", { entra: reinicia });
-  })();
-</script>
-<!-- VIVO:js -->
-<script>
-(function(){
-  const $ = id => document.getElementById(id); const conf = el => { if (typeof confete === "function") { const r = el.getBoundingClientRect(); confete(r.left + r.width/2, r.top + r.height/2); } };
-  /* ---- terminal de treino ---- */
-  const CMD = [
-    ["mkdir biblioteca", "cria a pasta"],
-    ["cd biblioteca", "entra na pasta"],
-    ["python -m venv venv", "cria a venv"],
-    ["venv\\Scripts\\activate", "liga a venv"],
-    ["pip install flask", "instala o Flask"],
-    ["pip freeze > requirements.txt", "anota as bibliotecas"],
-    ["python app.py", "liga o servidor"]
-  ];
-  let st;
-  function ini(){ st = { pasta:false, dentro:false, venv:false, ativa:false, flask:false, req:false, rodou:false, ok:new Set() }; $("ttT").innerHTML = '<span class="c"># Clique nos comandos ao lado, na ordem que achar certa.\n# Errou? Tudo bem: o terminal explica. 😉</span>\n'; prompt(); $("ttX").innerHTML = "Monte um projeto do zero: pasta → venv → Flask → servidor. Clique num comando! 👉"; desenha(); }
-  function pr(){ return (st.ativa ? '<span class="v">(venv)</span> ' : '') + '<span class="p">C:\\Users\\aluno' + (st.dentro ? '\\biblioteca' : '') + '&gt;</span> '; }
-  function prompt(){ $("ttT").insertAdjacentHTML("beforeend", pr()); }
-  function sai(txt, cls){ $("ttT").insertAdjacentHTML("beforeend", (cls ? '<span class="' + cls + '">' : '') + txt + (cls ? '</span>' : '') + '\n'); }
-  function desenha(){ $("ttC").innerHTML = CMD.map((c, i) => '<button class="vv-btn' + (st.ok.has(i) ? ' ok' : '') + '" data-i="' + i + '">' + (st.ok.has(i) ? '✔ ' : '') + c[0].replace(/</g,"&lt;").replace(/>/g,"&gt;") + ' <small style="color:#888">· ' + c[1] + '</small></button>').join("") + '<button class="vv-btn" data-i="r" style="text-align:center">↺ recomeçar</button>';
-    $("ttC").querySelectorAll("button").forEach(b => b.onclick = e => { e.stopPropagation(); if (b.dataset.i === "r") return ini(); roda(+b.dataset.i, b); }); }
-  function roda(i, b){
-    const t = $("ttT"); t.insertAdjacentHTML("beforeend", CMD[i][0].replace(/</g,"&lt;").replace(/>/g,"&gt;") + "\n");
-    let x, bom = true;
-    if (i === 0) { if (st.pasta) { sai("A subdirectory or file biblioteca already exists.", "e"); x = "A pasta <b>já existe</b>. Não precisa criar de novo."; bom = false; } else { st.pasta = true; x = "<code>mkdir</code> = <b>make directory</b>: criou a pasta do projeto."; } }
-    if (i === 1) { if (!st.pasta) { sai("O sistema não pode encontrar o caminho especificado.", "e"); x = "Não dá para <b>entrar</b> numa pasta que <b>não existe</b>. Primeiro <code>mkdir</code>!"; bom = false; } else { st.dentro = true; x = "<code>cd</code> = <b>change directory</b>: agora estamos <b>dentro</b> da pasta. Repare no caminho mudando. 👀"; } }
-    if (i === 2) { if (!st.dentro) { sai("(criou a venv em C:\\Users\\aluno... 😬)", "e"); x = "Cuidado: você criou a venv <b>fora</b> da pasta do projeto. Entre na pasta com <code>cd</code> primeiro."; bom = false; } else { st.venv = true; x = "Criou a <b>venv</b>: uma “caixinha” só deste projeto, para guardar as bibliotecas dele."; } }
-    if (i === 3) { if (!st.venv) { sai("'venv\\Scripts\\activate' não é reconhecido como um comando interno.", "e"); x = "Não existe venv para ligar ainda! Crie com <code>python -m venv venv</code>."; bom = false; } else { st.ativa = true; x = "Venv <b>ligada</b>! Viu o <b>(venv)</b> no começo da linha? É o sinal de que estamos dentro da caixinha."; } }
-    if (i === 4) { if (!st.ativa) { sai("Successfully installed flask-3.1 (no Python do computador inteiro 😬)", "e"); x = "Instalou, mas <b>fora da venv</b> — foi para o computador todo. Ligue a venv antes do <code>pip install</code>."; bom = false; } else { sai("Collecting flask ...\nSuccessfully installed flask-3.1 jinja2 werkzeug ...", "c"); st.flask = true; x = "O <b>pip</b> baixou o Flask da internet e guardou <b>dentro da venv</b>. 📦"; } }
-    if (i === 5) { if (!st.flask) { sai("(requirements.txt vazio)", "e"); x = "O arquivo foi criado <b>vazio</b>: ainda não há bibliotecas instaladas na venv."; bom = false; } else { st.req = true; x = "<code>pip freeze</code> lista o que está instalado e o <code>&gt;</code> salva no <b>requirements.txt</b>. É a “lista de compras” do projeto."; } }
-    if (i === 6) { if (!st.flask) { sai("Traceback (most recent call last):\n  File \"app.py\", line 1, in <module>\n    from flask import Flask\nModuleNotFoundError: No module named 'flask'", "e"); x = "<b>ModuleNotFoundError</b>: o Python não achou o Flask. " + (st.ativa ? "Falta o <code>pip install flask</code>." : "A venv está <b>desligada</b> ou o Flask não foi instalado."); bom = false; } else { sai(" * Running on http://127.0.0.1:5000\n * Debug mode: on", "p"); st.rodou = true; x = "🎉 <b>Servidor no ar!</b> Abra <code>http://127.0.0.1:5000</code> no navegador. Para desligar: <b>Ctrl + C</b>."; } }
-    if (bom) st.ok.add(i); else { b.classList.add("x"); setTimeout(() => b.classList.remove("x"), 500); }
-    prompt(); t.scrollTop = t.scrollHeight;
-    $("ttX").innerHTML = (bom ? "✅ " : "⚠️ ") + x;
-    desenha(); if (i === 6 && bom) conf($("ttX"));
-  }
-  Deck.on("treino", { entra: ini });
-  if (typeof resetaQuiz === "function") Deck.on("quizm2", { entra: resetaQuiz });
-
-  /* ---- navegador x servidor ---- */
-  const URLS = ["127.0.0.1:5000/", "localhost:5000/", "localhost:5000/livros", "localhost:8000/"];
-  let on = true, url = 0, log = [];
-  function hora(){ const d = new Date(); return d.toTimeString().slice(0, 8); }
-  function nini(){ on = true; url = -1; log = [' * Running on <span class="g">http://127.0.0.1:5000</span>', ' * Debug mode: on']; nb(); $("nsP").className = "ns-pg"; $("nsP").innerHTML = '<span style="color:#999">Escolha um endereço na barra ☝️</span>'; $("nsX").innerHTML = "À esquerda, o <b>navegador</b> (cliente). À direita, o <b>terminal</b> rodando o seu <code>app.py</code> (servidor). Clique num endereço!"; nl(); }
-  function nb(){ $("nsB").innerHTML = "🔒 " + URLS.map((u, i) => '<button class="vv-btn' + (i === url ? ' on' : '') + '" data-u="' + i + '">' + u + '</button>').join(""); $("nsB").querySelectorAll("button").forEach(b => b.onclick = e => { e.stopPropagation(); abre(+b.dataset.u); });
-    $("nsOn").textContent = on ? "● ligado" : "○ desligado"; $("nsOn").classList.toggle("off", !on); }
-  function nl(){ $("nsL").innerHTML = log.join("\n"); $("nsL").scrollTop = 1e9; }
-  function abre(i){
-    url = i; const p = $("nsP"), rota = URLS[i].split("5000")[1];
-    if (!on || i === 3) {
-      p.className = "ns-pg err"; p.innerHTML = '<h1>😕 Não é possível acessar esse site</h1>' + URLS[i] + ' recusou a conexão.<small>ERR_CONNECTION_REFUSED</small>';
-      $("nsX").innerHTML = i === 3 ? "Ninguém está “ouvindo” na porta <b>8000</b>. O Flask está na porta <b>5000</b>. A <b>porta</b> é como o número do apartamento: endereço certo, porta errada = ninguém atende." : "O servidor está <b>desligado</b>. Ninguém responde! Ligue de novo (<code>python app.py</code>) com o botão do terminal.";
-    } else if (rota === "/") {
-      p.className = "ns-pg"; p.innerHTML = 'Olá, servidor!';
-      log.push('127.0.0.1 - - [' + hora() + '] "<span class="y">GET / HTTP/1.1</span>" <span class="g">200</span> -');
-      $("nsX").innerHTML = "Funcionou! O navegador pediu <code>GET /</code>, o Flask achou a rota <code>@app.route(\"/\")</code> e devolveu <b>“Olá, servidor!”</b>. Veja a linha nova no terminal: <b>200</b>. " + (i === 1 ? "<b>localhost</b> e <b>127.0.0.1</b> são a mesma coisa: “este computador”." : "");
-      conf(p);
-    } else {
-      p.className = "ns-pg err"; p.innerHTML = '<h1>Not Found</h1>The requested URL was not found on the server.';
-      log.push('127.0.0.1 - - [' + hora() + '] "<span class="y">GET /livros HTTP/1.1</span>" <span class="r">404</span> -');
-      $("nsX").innerHTML = "O servidor está ligado, mas <b>não existe</b> rota <code>/livros</code> no nosso app (só tem <code>/</code>). Resultado: <b>404</b>. Nas próximas aulas vamos criar essa rota!";
-    }
-    nb(); nl();
-  }
-  $("nsOn").onclick = e => { e.stopPropagation(); on = !on; log.push(on ? ' * Running on <span class="g">http://127.0.0.1:5000</span>' : '<span class="r">^C</span>  (Ctrl + C: servidor desligado)'); nb(); nl();
-    $("nsX").innerHTML = on ? "Servidor <b>ligado</b> de novo. Pode testar!" : "Você apertou <b>Ctrl + C</b> no terminal: o servidor <b>parou</b>. Tente abrir um endereço agora…"; };
-  Deck.on("navsrv", { entra: nini });
-})();
-</script>
-<!-- /VIVO:js -->
+<script src="deck/vivo.js?v=2"></script>
+<script src="aula.js?v=1"></script>
 </body>
 </html>

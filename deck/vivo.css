@@ -1,0 +1,81 @@
+/* Vivo — estilos comuns das aulas animadas */
+:root { --teal:#0A8A94; --ambar:#C26A00; }
+.btn { all:unset; cursor:pointer; padding:16px 28px; border-radius:16px; background:var(--acento); color:#fff; font:800 24px/1.1 var(--txt); transition:transform .2s var(--mola), background .2s, opacity .2s; white-space:nowrap; }
+.btn:hover { transform:translateY(-3px) scale(1.03) } .btn:active { transform:scale(.96) }
+.btn.sec { background:var(--tinta) } .btn:disabled { opacity:.35; pointer-events:none }
+.esc { all:unset; box-sizing:border-box; cursor:pointer; padding:12px 20px; border-radius:14px; background:var(--branco); border:3px solid var(--linha); font:700 22px/1.15 var(--txt); color:var(--tinta); transition:.2s; white-space:nowrap }
+.esc:hover { border-color:var(--tinta) } .esc.on { border-color:var(--acento); color:var(--acento) }
+.btn:focus-visible, .esc:focus-visible, .op:focus-visible { outline:4px solid var(--teal); outline-offset:3px }
+.fila { display:flex; gap:14px; align-items:center }
+.nota { font:600 20px/1.35 var(--txt); color:var(--tinta2) }
+
+/* editor e terminal */
+.ed { background:#15171A; border-radius:20px; overflow:hidden; box-shadow:var(--sombra); display:flex; flex-direction:column; color:#E8EAE3 }
+.ed > .aba { flex:none; height:46px; background:#23262A; display:flex; align-items:center; gap:10px; padding:0 18px; font:700 17px/1 var(--mono); color:#C9CCC5 }
+.ed > .aba i { width:13px; height:13px; border-radius:50%; background:#555 } .ed > .aba i:first-child { background:var(--acento); }
+.ed > .aba b { margin-left:10px }
+.ed > .aba .btn { margin-left:auto; padding:8px 18px; font-size:18px; border-radius:10px; background:#128A4A }
+.cd { margin:0; padding:22px 26px; font:500 24px/1.5 var(--mono); white-space:pre; overflow:hidden; flex:1; position:relative }
+.cd .k { color:#FF7A90 } .cd .s { color:#C3E88D } .cd .c { color:#8A948F } .cd .f { color:#82AAFF } .cd .n { color:#F7A072 } .cd .d { color:#FFC978 }
+.caret { display:inline-block; width:.14em; height:1.15em; background:#FFC978; vertical-align:-.2em; margin-left:1px; box-shadow:0 0 12px #FFC978 }
+.digitando { cursor:pointer }
+.saida { flex:none; background:#0B0C0E; border-top:2px solid #2E3237; padding:16px 26px; font:600 23px/1.4 var(--mono); color:#9FE3A8; min-height:66px; white-space:pre-wrap }
+.saida .erro { color:#FF9AA0 } .saida .ps { color:#8A948F }
+.pacote { position:absolute; z-index:15; background:var(--acento); color:#fff; border-radius:14px; padding:12px 18px; font:800 20px/1.1 var(--mono); white-space:nowrap; pointer-events:none; box-shadow:0 16px 30px -14px rgba(0,0,0,.5) }
+.pacote.volta { background:var(--ok) } .pacote.bd { background:var(--ambar) } .pacote.puro { background:none; box-shadow:none; font-size:58px; padding:0 }
+.fala { background:var(--tinta); color:#fff; border-radius:18px; padding:18px 26px; font:500 25px/1.35 var(--txt); box-sizing:border-box; display:flex; align-items:center }
+.fala b { color:#FFC978 }
+.gira-ic { display:inline-block; width:1em; height:1em; border:.16em solid currentColor; border-right-color:transparent; border-radius:50%; animation:gira .8s linear infinite; vertical-align:-.12em }
+
+/* quiz */
+.quiz { display:grid; gap:16px }
+.op { all:unset; box-sizing:border-box; cursor:pointer; background:var(--branco); border:3px solid var(--linha); border-radius:18px; padding:20px 24px; font:700 27px/1.25 var(--txt); color:var(--tinta); display:flex; gap:16px; align-items:center; transition:transform .25s var(--mola), border-color .2s, background .2s }
+.op:hover { transform:translateX(8px); border-color:var(--tinta) }
+.op .l { flex:none; width:46px; height:46px; border-radius:12px; display:grid; place-items:center; background:var(--papel2); font:800 22px var(--mono) }
+.op.certo { background:#E3F5EA; border-color:var(--ok); animation:boing .5s var(--mola) } .op.certo .l { background:var(--ok); color:#fff }
+.op.errado { background:#FDECEC; border-color:var(--acento); animation:treme .45s } .op.errado .l { background:var(--acento); color:#fff }
+.quiz.resolvido .op:not(.certo) { opacity:.45 }
+@keyframes boing { 40% { transform:scale(1.06) } }
+@keyframes treme { 20%,60% { transform:translateX(-10px) } 40%,80% { transform:translateX(10px) } }
+.explica { opacity:0; transform:translateY(16px); transition:.5s var(--ease); background:var(--tinta); color:#fff; border-radius:18px; padding:22px 28px; font:500 26px/1.4 var(--txt) }
+.explica b { color:#FFC978 } .explica.ve { opacity:1; transform:none }
+.qtag { font:800 20px/1 var(--mono); letter-spacing:.2em; color:var(--acento) }
+.qpergunta { font:400 66px/1.08 var(--tit); text-transform:uppercase; color:var(--tinta) }
+.quizslide .qtag { left:96px; top:110px } .quizslide .qpergunta { left:96px; top:150px; width:1408px }
+.quizslide .quiz { left:96px; top:350px; width:760px } .quizslide .explica { left:96px; top:690px; width:1408px }
+.quizslide .cena { left:920px; top:330px; width:584px; height:330px }
+.confete { position:fixed; width:12px; height:18px; z-index:999; pointer-events:none }
+/* sem ligaduras: == tem que aparecer como dois sinais de igual */
+.cd, .cd *, .saida, input, code, pre, .rx-t > div { font-variant-ligatures:none }
+[data-fig] { display:inline-block } [data-fig] svg { height:1.15em; display:block } .vt [data-fig] { vertical-align:-.3em; margin-right:6px }
+
+/* ===== peças comuns (aula 02 em diante) ===== */
+.sub { font:500 30px/1.35 var(--txt); color:var(--tinta2); margin:0 }
+.slide > .fala { left:96px; width:1408px } .mega > span { display:block }
+/* personagens */
+.vira { transition:transform .28s ease-in-out } .corta, .corta * { transition:none !important }
+.perna, .bracoT, .bracoC { transform-box:fill-box; transform-origin:20% 0 }
+.anda .perna { animation:passo .3s ease-in-out infinite alternate } .anda .perna.b { animation-direction:alternate-reverse } @keyframes passo { from { transform:rotate(-30deg) } to { transform:rotate(30deg) } }
+.anda .corpo { animation:quica .3s ease-in-out infinite alternate } @keyframes quica { to { transform:translateY(-6px) rotate(2.5deg) } } .anda .bracoT { animation:passo .3s ease-in-out infinite alternate }
+#gar:not(.anda) .corpo, #chef:not(.anda) .corpo, #cli .corpo { animation:respira 2.2s ease-in-out infinite alternate } @keyframes respira { to { transform:translateY(-3px) } }
+.olhos { transform-box:fill-box; transform-origin:50% 50%; animation:olho 3.6s infinite } @keyframes olho { 0%,93%,100% { transform:none } 96% { transform:scaleY(.1) } }
+
+#boneco .corpo, .chef:not(.anda) .corpo { animation:respira 2.2s ease-in-out infinite alternate } .chef.anda .corpo { animation:quica .3s ease-in-out infinite alternate }
+/* quiz com cena ao lado */
+.duo { display:flex; justify-content:space-between; align-items:center; font-size:130px } .duo::before { content:""; position:absolute; left:160px; right:160px; top:50%; height:6px; background:repeating-linear-gradient(90deg,var(--cinza) 0 14px,transparent 14px 28px); animation:trilho 1s linear infinite } @keyframes trilho { to { background-position:28px 0 } }
+/* quiz final */
+#final .qtag { left:96px; top:110px } .barra-prog { left:96px; top:150px; width:1408px; height:12px; background:var(--papel2); border-radius:6px; overflow:hidden } .barra-prog i { display:block; height:100%; width:0; background:var(--acento); transition:width .6s var(--ease) }
+#final .qpergunta { left:96px; top:200px; width:1408px; font-size:70px } #final .quiz { left:96px; top:420px; width:1408px; grid-template-columns:1fr 1fr } #final .op { min-height:130px }
+#final .rodape { left:96px; top:750px; width:1408px; display:flex; justify-content:space-between; align-items:center } .pts { font:400 48px var(--tit) } .pts b { color:var(--acento) }
+#final .resultado { left:96px; top:230px; width:1408px; text-align:center; display:none } #final .resultado .mega { font-size:220px; line-height:1.15 } #final .resultado p { font:600 36px var(--txt) }
+/* terminal que aceita digitação */
+.tm { flex:1; min-height:0; overflow:hidden; padding:16px 22px; font:500 21px/1.42 var(--mono); color:#E8EAE3; cursor:text; background:#0B0C0E; font-variant-ligatures:none }
+.tm .log { white-space:pre-wrap; word-break:break-word } .tm .pr, .tm .p { color:#8FD3FF } .tm .v { color:#7EE2A0 } .tm .e { color:#FF9AA0 } .tm .c { color:#8A948F } .tm .g { color:#7EE2A0 } .tm .y { color:#FFC978 }
+.tm .lin { display:flex; white-space:pre } .tm input { all:unset; flex:1; min-width:0; font:inherit; color:#fff; caret-color:#FFC978; user-select:text; -webkit-user-select:text; font-variant-ligatures:none }
+.tm .bar { display:inline-block; height:14px; background:#7EE2A0; vertical-align:-1px; width:0 }
+/* árvore de pastas */
+.arv { font:600 24px/1.2 var(--txt) } .arv div { padding:7px 0 7px 0 } .arv .f { margin-left:34px; border-left:3px solid var(--linha); padding:0 0 0 16px } .arv .novo { animation:pop .5s var(--mola) both } .arv .aqui > span { background:#FFE9B8; border-radius:8px; padding:4px 10px; margin-left:-10px }
+/* janela de programa */
+.jan { background:#fff; border:3px solid var(--tinta); border-radius:22px; overflow:hidden; display:flex; flex-direction:column } .jan > .top { flex:none; height:50px; background:#E6E6E1; display:flex; align-items:center; padding:0 20px; font:700 19px var(--txt); gap:12px } .jan > .top i { margin-left:auto; font-style:normal; letter-spacing:12px } .jan > .bd { flex:1; position:relative; min-height:0 }
+.barrinha { height:22px; border-radius:11px; background:var(--papel2); overflow:hidden } .barrinha i { display:block; height:100%; width:0; background:var(--ok) }
+kbd, .fala code { font:700 .9em var(--mono); background:#2F343A; color:#fff; padding:2px 9px; border-radius:7px }
