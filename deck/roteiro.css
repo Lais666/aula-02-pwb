@@ -1,0 +1,25 @@
+/* Roteiro ilustrado: 4 cartões com quadrinhos animados */
+#rtS { left:96px; top:275px; width:1408px; display:grid; grid-template-columns:repeat(4,1fr); gap:28px }
+.rtc { background:#fff; border:4px solid var(--tinta); border-radius:24px; height:470px; box-shadow:var(--sombra); box-sizing:border-box; text-align:center; position:relative }
+.rtc > div { border-radius:20px 20px 0 0; overflow:hidden; border-bottom:4px solid var(--tinta) } .rtc > div > svg { width:100%; display:block }
+.rtc text { font-family:var(--tit); font-weight:400 } .rtc text.mn { font-family:var(--mono); font-weight:700; white-space:pre }
+.rtc h3 { font:400 42px/1.15 var(--tit); text-transform:uppercase; margin:26px 10px 10px; min-height:48px; white-space:nowrap } .rtc p { font:500 26px/1.35 var(--txt); margin:0; padding:0 22px; color:var(--tinta2) }
+.rtc > b { position:absolute; left:-16px; top:-18px; width:54px; height:54px; border-radius:50%; background:var(--acento); color:#fff; font:800 28px/54px var(--txt); z-index:3 }
+.rtc [class^=q-] { transform-box:fill-box; transform-origin:center }
+.rtc .q-bal { animation:qbal 3s ease-in-out infinite } @keyframes qbal { 50% { transform:translateY(-6px) } }
+.rtc .q-pis { animation:qpis 1.3s ease-in-out infinite } @keyframes qpis { 50% { opacity:.15 } } .rtc .q-pis2 { animation:qpis2 2.4s ease-in-out infinite } @keyframes qpis2 { 50% { transform:scale(1.07) } }
+.rtc .q-pop { animation:qpop 4s infinite backwards } @keyframes qpop { 0% { transform:scale(0) } 10% { transform:scale(1.18) } 15%,100% { transform:none } }
+.rtc .q-vai { animation:qvai 2.8s ease-in-out infinite } @keyframes qvai { 0% { transform:translateX(-14px); opacity:0 } 15% { opacity:1 } 80% { transform:translateX(34px); opacity:1 } 100% { transform:translateX(40px); opacity:0 } }
+.rtc .q-volta { animation:qvolta 2.8s ease-in-out infinite } @keyframes qvolta { 0% { transform:translateX(40px); opacity:0 } 15% { opacity:1 } 80%,92% { transform:none; opacity:1 } 100% { opacity:0 } }
+.rtc .q-longe { animation:qlonge 4.5s ease-in-out infinite } @keyframes qlonge { 0% { transform:translateX(30px); opacity:0 } 10% { opacity:1 } 40%,50% { transform:translateX(142px) } 85%,95% { transform:translateX(248px); opacity:1 } 100% { transform:translateX(248px); opacity:0 } }
+.rtc .q-cai { animation:qcai 3.4s cubic-bezier(.5,0,.8,.6) infinite backwards } @keyframes qcai { 0% { transform:translateY(-60px); opacity:0 } 15% { opacity:1 } 35%,85% { transform:none; opacity:1 } 100% { transform:none; opacity:0 } }
+.rtc .q-car { animation:qcar 4s infinite backwards } @keyframes qcar { 0% { transform:scale(2.2); opacity:0 } 12%,92% { transform:none; opacity:1 } 100% { opacity:0 } }
+.rtc .q-trem { animation:qtrem 2.4s infinite } @keyframes qtrem { 0%,60%,100% { transform:none } 66%,78% { transform:rotate(-6deg) } 72%,84% { transform:rotate(6deg) } }
+.rtc .q-procura { animation:qproc 3.6s ease-in-out infinite } @keyframes qproc { 30% { transform:translate(-26px,-18px) } 65% { transform:translate(20px,8px) } }
+.rtc .q-procura2 { animation:qproc2 4s ease-in-out infinite } @keyframes qproc2 { 0%,100% { transform:translateX(-96px) } 30% { transform:translateX(96px) } 55%,85% { transform:none } }
+.rtc .q-pinta { animation:qpin 2.6s ease-in-out infinite } @keyframes qpin { 50% { transform:translate(-34px,14px) rotate(-10deg) } }
+.rtc .q-escreve { animation:qesc 1.8s ease-in-out infinite } @keyframes qesc { 25% { transform:translate(8px,-3px) } 50% { transform:translate(16px,2px) } 75% { transform:translate(24px,-3px) } }
+.rtc .q-clica { animation:qcli 2.4s ease-in-out infinite } @keyframes qcli { 0%,100% { transform:translate(18px,16px) } 40%,60% { transform:none } 50% { transform:scale(.85) } } .rtc .q-aperta { animation:qape 2.4s infinite } @keyframes qape { 0%,44%,60%,100% { transform:none } 50% { transform:scale(.88) } }
+.rtc .q-giravolta { animation:qgir 4s ease-in-out infinite } @keyframes qgir { 0%,30% { transform:none } 70%,100% { transform:rotate(-360deg) } }
+.rtc .q-sobe { animation:qsob 2.2s ease-in-out infinite } @keyframes qsob { 50% { transform:translateY(-16px) } } .rtc .q-desce { animation:qdes 1.4s ease-in-out infinite } @keyframes qdes { 50% { transform:translateY(8px) } }
+.rtc g.q-cancela { transform-origin:97% 50%; animation:qcan 5s ease-in-out infinite } @keyframes qcan { 0%,35% { transform:none } 50%,85% { transform:rotate(64deg) } 100% { transform:none } }

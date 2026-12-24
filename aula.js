@@ -28,10 +28,7 @@
   dupla("revisao", "📝 pedido", "🍽️ prato");
 
   /* ===== 3. comanda ===== */
-  cena("roteiro", async c => {
-    const L = [["Ambiente", "o que é e o que precisa ter"], ["Terminal", "falar com o computador por texto"], ["Bibliotecas", "pip e a lista de compras"], ["1º servidor", "Flask rodando no seu PC!"]], el = $("cmd"); el.innerHTML = ""; el.style.transform = "translateY(-440px)"; await c.espera(500);
-    for (const [i, [t, d]] of L.entries()) { const y = -440 + (i + 1) * 110; el.animate([{ transform: el.style.transform }, { transform: `translateY(${y}px)` }], { duration: 420, easing: "steps(9)" }); el.style.transform = `translateY(${y}px)`; el.insertAdjacentHTML("beforeend", `<div><span class="n">${i + 1}</span><span><b></b><small></small></span></div>`); const u = el.lastChild; await c.digita(um("b", u), t, { simples: true, vel: 34 }); um("small", u).textContent = d; await c.espera(260); }
-  });
+  Roteiro([["Ambiente", "O que é e o que precisa ter.", "ambiente"], ["Terminal", "Falar com o computador por texto.", "terminal"], ["Bibliotecas", "O pip e a lista de compras.", "bibliotecas"], ["1º servidor", "Flask rodando no seu PC!", "servidor1"]]);
 
   /* ===== 4. ambiente ===== */
   (() => {
